@@ -1,6 +1,4 @@
-import { Component, OnInit} from '@angular/core';
-import { Camera, CameraResultType } from '@capacitor/camera';
-import { DatabaseService } from 'src/app/services/database.service';
+import { Component } from '@angular/core';
 import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 
 @Component({
@@ -8,74 +6,55 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
   templateUrl: './selecionar-mapa.page.html',
   styleUrls: ['./selecionar-mapa.page.scss'],
 })
-export class SelecionarMapaPage implements OnInit {
-  scanactive: boolean = false;
+export class SelecionarMapaPage {
 
-  constructor(private service: DatabaseService) { }
+  constructor() { }
 
+  async checkPermission() {
+    // check or request permission
+    const status = await BarcodeScanner.checkPermission({ force: true });
 
-  ngOnInit() {
-  }
-  async takePicture() {
-    const image = await Camera.getPhoto({
-      quality: 100,
-      allowEditing: false,
-      resultType: CameraResultType.DataUrl,
-    });
+    if (status.granted) {
+      // the user granted permission
+      return true;
+    }
 
-    const theActualPicture = image.dataUrl;
-  }
-  download(){
-    this.service.getmapsimages()
-    
-  }
-  
-  async checkPermission() { 
-    return new Promise(async (resolve, reject) => {
-      const status = await BarcodeScanner.checkPermission({ force: true });
-      if (status.granted) {
-        resolve(true);
-      } else if (status.denied) { 
-        BarcodeScanner.openAppSettings();
-        resolve(false);
-      }
-    });
-  }
+    return false;
+  };
 
-  async startScanner() {
-    const allowed = await this.checkPermission();
+  async startScan() {
+    // Check camera permission
+    // This is just a simple example, check out the better checks below
+    await BarcodeScanner.checkPermission({ force: true });
 
-    if (allowed) {
-      this.scanactive = true
-      BarcodeScanner.hideBackground();
+    // make background of WebView transparent
+    // note: if you are using ionic this might not be enough, check below
+    BarcodeScanner.hideBackground();
 
-      const result = await BarcodeScanner.startScan();
-      const image = await Camera.getPhoto({
-        quality: 100,
-        allowEditing: false,
-        resultType: CameraResultType.DataUrl,
-      });
-      const theActualPicture = image.dataUrl;
+    const ionContent = document.querySelector('ion-content');
+    if (ionContent) {
+      ionContent.classList.remove('scanner-active');
+    }
 
-      if (result.hasContent) {
-        this.scanactive = false;
-        alert(result.content);
-      } else {
-        alert('NO DATA')
-      }
-    } else { 
-      alert('NOT ALLOWED')
-    }  
-  }
+    const result = await BarcodeScanner.startScan(); // start scanning and wait for a result
 
-  stopScanner() { 
+    // if the result has content
+    if (result.hasContent) {
+      console.log(result.content); // log the raw scanned content
+    }
+  };
+
+  async stopScan() {
+    BarcodeScanner.showBackground();
     BarcodeScanner.stopScan();
-    this.scanactive = false;
-  }
+    const ionContent = document.querySelector('ion-content');
+    if (ionContent) {
+      ionContent.classList.remove('scanner-active');
+    }
+  };
 
-  ionViewWillLeave() { 
-    BarcodeScanner.stopScan();
-    this.scanactive = false
+  ionViewWillLeave(){
+    this.stopScan()
   }
 
 }

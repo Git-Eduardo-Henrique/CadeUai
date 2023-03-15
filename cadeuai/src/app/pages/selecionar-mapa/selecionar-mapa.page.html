@@ -1,7 +1,6 @@
-<ion-content class="cont_main" [fullscreen]="true" [style.--background]="scanactive ? '#00000000' : '#ffffff'">
+<ion-content class="cont_main" [fullscreen]="true">
   <div>
-    <ion-button routerLink="/entradas-map" (click)="download()" mode="ios">Mapas Salvos</ion-button>  
-    <ion-button id="FileLocal" (click)="takePicture()">Camera</ion-button>
-    <ion-button (click)="startScanner()" [hidden]="scanactive">SCAN</ion-button>
+    <ion-button routerLink="/entradas-map" mode="ios">Mapas Salvos</ion-button>  
+    <ion-button (click)="startScan()" >Ler QrCode</ion-button>
   </div>
 </ion-content>
