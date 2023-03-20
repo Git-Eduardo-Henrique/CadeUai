@@ -1,5 +1,9 @@
 import { Component } from '@angular/core';
 import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
+// import { v4 as uuidv4 } from 'uuid';
+import { Router } from '@angular/router';  
+
+// const myGuid = uuidv4();
 
 @Component({
   selector: 'app-selecionar-mapa',
@@ -8,7 +12,8 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 })
 export class SelecionarMapaPage {
 
-  constructor() { }
+  constructor(private router: Router) {}
+
 
   async checkPermission() {
     // check or request permission
@@ -22,13 +27,16 @@ export class SelecionarMapaPage {
     return false;
   };
 
+
+
+      // inicio do scan 
   async startScan() {
     // Check camera permission
-    // This is just a simple example, check out the better checks below
+    // exemplo simples
     await BarcodeScanner.checkPermission({ force: true });
 
     // make background of WebView transparent
-    // note: if you are using ionic this might not be enough, check below
+    // note: sulficiente no ionic
     BarcodeScanner.hideBackground();
 
     const ionContent = document.querySelector('ion-content');
@@ -38,9 +46,10 @@ export class SelecionarMapaPage {
 
     const result = await BarcodeScanner.startScan(); // start scanning and wait for a result
 
-    // if the result has content
+    // if conteudo
     if (result.hasContent) {
       console.log(result.content); // log the raw scanned content
+      this.router.navigate([result.content]); 
     }
   };
 
