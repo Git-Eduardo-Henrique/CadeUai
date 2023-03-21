@@ -15,7 +15,7 @@
 }
 }
 .body {
-    --background: url(../../../assets/background/background_suporte.png);
+    --background: linear-gradient(to bottom, #05596e, rgb(77, 142, 196));
 }
 
 .div_titile {
@@ -32,4 +32,18 @@ h3{
     line-height: 31px;
     
     color: antiquewhite;
+}
+.resposta{
+    border-radius: 3em ;
+    --background: linear-gradient(to right, #19fa, #86b5dbcc);
+}
+.pergunta{
+    padding: 2px 2px;
+    background: transparent;
+    margin-top: 3.4em;
+    display: grid;
+}
+.pergunta2{
+    border: #05596e 3px solid;
+    border-radius: 3em;
 }
