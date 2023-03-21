@@ -41,15 +41,27 @@
     <!-- Adicionando um componente de pesquisa com placeholder -->
 
     <ion-searchbar  show-clear-button="always"  placeholder="Procurar"></ion-searchbar>  
-    <!-- <ion-img ionImgViewer scheme="light" src="{{image_path}}" id="img_map"></ion-img> -->
 
-    <ion-slides [options]="sliderOpt" zoom id="img_map">
+    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" zoom id="img_map">
       <ion-slide>
         <div class="swiper-zoom-container">
            <img src="{{image_path}}">
         </div>
       </ion-slide>
     </ion-slides>
+
+    <div *ngIf="list_is_open"  class="setor_buttons">
+
+      <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja)" lines="full">
+        <ion-thumbnail slot="start">
+          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+        </ion-thumbnail>
+        <ion-label>{{listamapas.nomeloja}}</ion-label>
+      </ion-item>
+
+    </div>
+
+
 
 </ion-content>
 
@@ -59,7 +71,7 @@
     <div class="footer">
 
 
-      <ion-button slot="start" fill="clear" size="large" id="list-modal">
+      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large">
         <ion-icon name="map"></ion-icon>
       </ion-button>
 
@@ -75,24 +87,6 @@
   </ion-toolbar>
 </ion-footer>
 
-
-<ion-modal #modal trigger="list-modal" [initialBreakpoint]="0.50" [breakpoints]="[0, 0.25, 0.5, 0.75]">
-  <ng-template>
-
-    <div class="setor_buttons">
-
-      <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect('{{listamapas.rotaloja}}')" lines="full">
-        <ion-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
-        </ion-thumbnail>
-        <ion-label>{{listamapas.nomeloja}}</ion-label>
-      </ion-item>
-
-    </div>
-    
-
-  </ng-template>
-</ion-modal>
 <ion-modal #modal trigger="news-modal" [initialBreakpoint]="0.50" [breakpoints]="[0, 0.25, 0.5, 0.75]">
   <ng-template>
    news

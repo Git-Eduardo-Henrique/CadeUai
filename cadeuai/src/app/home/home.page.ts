@@ -1,9 +1,8 @@
-import { Camera, CameraResultType } from '@capacitor/camera';
 import { ActivatedRoute } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
-import { ModalController } from '@ionic/angular';
-import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
-import { RouterModule } from '@angular/router';
+
+import { CameraService } from '../services/camera.service';
+import { DatabaseService } from '../services/database.service';
 
 @Component({
   selector: 'app-home',
@@ -12,17 +11,11 @@ import { RouterModule } from '@angular/router';
 })
 
 export class HomePage implements OnInit{
-  
-  public arraymapas = [
-    {nomeloja: "1.99", rotaloja: "1,99"},
-    {nomeloja: "agencia de modelos", rotaloja: "agencia_de_modelos"},
-    {nomeloja: "agua de cheiro", rotaloja: "agua_de_cheiro"}
-  ]
 
-  public listamapas = this.arraymapas
+  public list_is_open = false
 
-  scanactive: boolean = false;
-  isCameraOpen = false;
+  public listamapas = this.database.arraymapas
+
   public image_path =  '' // armazena local do arquivo da imagem
 
   // opções para dar zoom a imagem no slide
@@ -33,97 +26,40 @@ export class HomePage implements OnInit{
   } 
   
   constructor(
-    public router: RouterModule,
-    private route : ActivatedRoute,
-    private modalController: ModalController
-  
+    private camera : CameraService,
+    private database : DatabaseService,
+    private route : ActivatedRoute
   ) {}
 
-  async checkPermission() { 
-    return new Promise(async (resolve, reject) => {
-      const status = await BarcodeScanner.checkPermission({ force: true });
-      if (status.granted) {
-        resolve(true);
-      } else if (status.denied) { 
-        BarcodeScanner.openAppSettings();
-        resolve(false);
-      }
-    });
-  }
-
-  async startScanner() {
-    const allowed = await this.checkPermission();
-
-    if (allowed) {
-      this.scanactive = true
-      BarcodeScanner.hideBackground();
-
-      const result = await BarcodeScanner.startScan();
-      const image = await Camera.getPhoto({
-        quality: 100,
-        allowEditing: false,
-        resultType: CameraResultType.DataUrl,
-      });
-      const theActualPicture = image.dataUrl;
-
-      if (result.hasContent) {
-        this.scanactive = false;
-        alert(result.content);
-      } else {
-        alert('NO DATA')
-      }
-    } else { 
-      alert('NOT ALLOWED')
-    }  
-  }
-
-  stopScanner() { 
-    BarcodeScanner.stopScan();
-    this.scanactive = false;
-  }
-
-  ionViewWillLeave() { 
-    BarcodeScanner.stopScan();
-    this.scanactive = false
-  }
-
   ngOnInit() {
-    // coleta o id da pagina e monstra a imagem inicial
     var id: any = String(this.route.snapshot.paramMap.get('id'))
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.png`
   }
 
   routeSelect(loja: string){
-    // coleta o id da pagina e monstra a imagem da rota até o setor
-    this.modalController.dismiss()
     console.log(loja)
+    // coleta o id da pagina e monstra a imagem da rota até o setor
+
     var id: any = String(this.route.snapshot.paramMap.get('id'))
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.png`
+
+    this.list_is_open = false
   }
 
-  
-  async takePicture() {
-    // monstra a camera na tela
-    const image = await Camera.getPhoto({
-      quality: 100,
-      allowEditing: false,
-      resultType: CameraResultType.DataUrl,
-    });
-  
-    // Here you get the image as result.
-    const theActualPicture = image.dataUrl;
+  checar_lista(){
+    if (this.list_is_open){
+      this.list_is_open = false
+    }
+    else{
+      this.list_is_open = true
+    }
   }
 
-  handleChange(event: any){
-    const resul1 = event.target.value.toLowerCase()
-  
-    if (resul1 != ''){
-      this.listamapas = this.listamapas.filter(item => item.nomeloja.toLowerCase().indexOf(resul1) > -1)
-    }
-  
-    else {
-      this.listamapas = this.arraymapas
-    }
-  
+  async startScanner() {
+    this.camera.startScan()
+  }
+ 
+  ionViewWillLeave() { 
+    this.camera.stopScan()
   }
 }

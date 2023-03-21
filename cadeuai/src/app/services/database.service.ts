@@ -11,18 +11,64 @@ import { getStorage, ref, getDownloadURL} from "firebase/storage";
 })
 export class DatabaseService {
 
-    // private firestore: Firestore
-    constructor() {}
+    public arraymapas = [
+      {nomeloja: "1.99", rotaloja: "1,99"},
+      {nomeloja: "agencia de modelos", rotaloja: "agencia_de_modelos"},
+      {nomeloja: "agua de cheiro", rotaloja: "agua_de_cheiro"},
+      {nomeloja: "americanas", rotaloja: "americanas"},
+      {nomeloja: "bh",rotaloja: "bh"},
+      {nomeloja: "bloco de urso",rotaloja: "bloco_do_Urso"},
+      {nomeloja: "burger king",rotaloja: "burger_king"},
+      {nomeloja: "casarao",rotaloja: "casarao"},
+      {nomeloja: "centauro",rotaloja: "centauro"},
+      {nomeloja: "chiquinho",rotaloja: "chiquinho"},
+      {nomeloja: "cineart",rotaloja: "cineart"},
+      {nomeloja: "csss",rotaloja: "csss"},
+      {nomeloja: "cvc",rotaloja: "cvc"},
+      {nomeloja: "day cambio",rotaloja: "day_cambio"},
+      {nomeloja: "detranmg",rotaloja: "detranmg"},
+      {nomeloja: "fair play",rotaloja: "fair_play"},
+      {nomeloja: "foco",rotaloja: "foco"},
+      {nomeloja: "griletto",rotaloja: "griletto"},
+      {nomeloja: "havana",rotaloja: "havana"},
+      {nomeloja: "katuxa",rotaloja: "katuxa"},
+      {nomeloja: "kobe",rotaloja: "kobe"},
+      {nomeloja: "lamello",rotaloja: "lamello"},
+      {nomeloja: "le postiche",rotaloja: "le_postiche"},
+      {nomeloja: "livruz",rotaloja: "livruz"},
+      {nomeloja: "magia dos pes",rotaloja: "magia_dos_pes"},
+      {nomeloja: "magic bowling",rotaloja: "magic_bowling"},
+      {nomeloja: "maria bonita",rotaloja: "maria_bonita"},
+      {nomeloja: "marisa",rotaloja: "marisa"},
+      {nomeloja: "mc donalds",rotaloja: "mc_donalds"},
+      {nomeloja: "montana express",rotaloja: "montana_express"},
+      {nomeloja: "morana",rotaloja: "morana"},
+      {nomeloja: "mr fit",rotaloja: "mr_fit"},
+      {nomeloja: "mundo das fritas",rotaloja: "mundo_das_fritas"},
+      {nomeloja: "nuts burguer",rotaloja: "nuts_burguer"},
+      {nomeloja: "oboticario",rotaloja: "oboticario"},
+      {nomeloja: "paraiso",rotaloja: "paraiso"},
+      {nomeloja: "parmeggio",rotaloja: "parmeggio"},
+      {nomeloja: "polo wear",rotaloja: "polo_wear"},
+      {nomeloja: "prato fino",rotaloja: "prato_fino"},
+      {nomeloja: "renner",rotaloja: "renner"},
+      {nomeloja: "ri happy",rotaloja: "riachuelo"},
+      {nomeloja: "rui despachante",rotaloja: "rui_despachante"},
+      {nomeloja: "sao paulo",rotaloja: "sao_paulo"},
+      {nomeloja: "subway",rotaloja: "subway"},
+      {nomeloja: "the point",rotaloja: "the_point"},
+      {nomeloja: "track field",rotaloja: "track_field"},
+      {nomeloja: "travesseiro de coluna",rotaloja: "travesseiro_de_coluna"},
+      {nomeloja: "uai fai",rotaloja: "uai_fai"},
+      {nomeloja: "world tennis",rotaloja: "world_tennis"},
+      {nomeloja: "zinzane",rotaloja: "zinzane"},
+    ]
 
-    // getmaps(): Observable<maps[]> {
-    //   const contactsCollection = collection(this.firestore, 'maps');
-    //   // this method returns a stream of documents mapped to their payload and id
-    //   return collectionData(contactsCollection, {idField: 'id'})
-    //   .pipe(
-    //     map(contacts => contacts as maps[])
-    //   );
-    // }
+
+    constructor() {}
   
+
+
     getmapsimages() {
       const storage = getStorage();
       getDownloadURL(ref(storage, 'mapa_shopping/Ponto_de_inicio(P4).png')).then((url) => {
