@@ -58,6 +58,19 @@ export class HomePage implements OnInit{
   async startScanner() {
     this.camera.startScan()
   }
+
+  handleChange(event: any){
+    const resul1 = event.target.value.toLowerCase()
+  
+    if (resul1 != ''){
+      this.listamapas = this.listamapas.filter(item => item.nomeloja.toLowerCase().indexOf(resul1) > -1)
+    }
+  
+    else {
+      this.listamapas = this.database.arraymapas
+    }
+  
+  }
  
   ionViewWillLeave() { 
     this.camera.stopScan()
