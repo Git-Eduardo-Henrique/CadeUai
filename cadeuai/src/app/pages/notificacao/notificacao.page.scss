@@ -1,8 +1,8 @@
 body {
     display: flex;
     flex-direction: column;
-
-    background: url(../../../assets/background/background_notif.png);
+    background-color: #1E3140;
+    //background: url(../../../assets/background/background_notif.png);
 }
 
 ion-label,.title {
@@ -11,7 +11,7 @@ ion-label,.title {
 
 ion-label{
     cursor: pointer;
-    font-size: 26px;
+    font-size: 24px;
     // margin-left: 15px;
 
     font-family: 'Martel';
@@ -35,18 +35,18 @@ div{
 .title{
 
     
-    font-family: 'Martel';
-    font-weight: 700;
+    font-family: Sans-serif;
+    font-weight: 200;
     font-size: 26px;
     line-height: 31px;
 
     cursor: default;
     color: white;
-    font-size: 26px;
+    font-size: 25px;
 }
 
 .div_title{
-    width: 390px;
+    width: 320px;
     height: 120px;
     border: none;
 

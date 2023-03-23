@@ -1,8 +1,31 @@
 .menu {
   padding-top: 2rem;
+  height: 100%;
+  background: #1e3140;
+  
+}
+.fundo{
+  --background:#122736;
+  padding: 0.3em;
+  margin: 0.2em ;
+  border-radius: 1.3em;
+}
+.icon{
+  color: #ff8e80;
+}
+.text{
+  font-size: 1.2em;
+  color: rgb(255, 255, 255);
+}
+.Aba-menu{
+  border-radius:1em ;
+  box-shadow: 3px 3px 3px 3px #4f5752;
+ 
+  width: 82%;
 }
 .content{
   overflow: hidden
+  
 }
 
 .footer {
@@ -17,4 +40,5 @@
 .setor_buttons{
   display: flex;
   flex-direction: column;
+  
 }

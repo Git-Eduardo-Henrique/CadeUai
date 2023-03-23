@@ -37,7 +37,6 @@ export class HomePage implements OnInit{
   }
 
   routeSelect(loja: string){
-    console.log(loja)
     // coleta o id da pagina e monstra a imagem da rota até o setor
 
     var id: any = String(this.route.snapshot.paramMap.get('id'))
@@ -59,7 +58,7 @@ export class HomePage implements OnInit{
     this.camera.startScan()
   }
 
-  handleChange(event: any){
+  pesquisar_lojas(event: any){
     const resul1 = event.target.value.toLowerCase()
   
     if (resul1 != ''){

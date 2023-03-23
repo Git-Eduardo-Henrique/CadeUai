@@ -3,7 +3,7 @@ body{
     flex-direction: column;
    
     
-    background: linear-gradient();
+    background-color: #1E3140;
     background-repeat: no-repeat;
     background-size: contain;
 }
@@ -18,9 +18,9 @@ ion-label{
     font-size: 26px;
     // margin-left: 15px;
 
-    font-family: 'Martel';
+    font-family: Sans-serif;
     font-weight: 100;
-    font-size: 26px;
+    font-size: 24px;
     line-height: 31px;
 
 
@@ -49,14 +49,14 @@ div{
 .title{
 
     
-    font-family: 'Martel';
+    font-family: Sans-serif;
     font-weight: 700;
     font-size: 26px;
     line-height: 31px;
 
     cursor: default;
     color: white;
-    font-size: 26px;
+    font-size: 25px;
 }
 
 a{
@@ -82,5 +82,5 @@ a{
 }
 
 .comp{
-    margin: 25px;
+    margin: 22px;
 }
