@@ -38,7 +38,11 @@ const routes: Routes = [
   {
     path: 'suporte',
     loadChildren: () => import('./pages/suporte/suporte.module').then( m => m.SuportePageModule)
+  },  {
+    path: 'sobre',
+    loadChildren: () => import('./pages/sobre/sobre.module').then( m => m.SobrePageModule)
   },
+
 
 ];
 
