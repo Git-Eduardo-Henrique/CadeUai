@@ -22,47 +22,67 @@ export class CameraService {
 
     await alert.present();
   }
-
   async checkPermission() {
-    // check or request permission
-    const status = await BarcodeScanner.checkPermission({ force: true });
     
-    if (status.granted) {
-      // the user granted permission
-      return true;
+    console.log("bora checar")
+    try {
+      // check or request permission
+
+      const status = await BarcodeScanner.checkPermission({ force: true });
+      if (status.granted) {
+        // the user granted permission
+        
+        console.log("chequemo familia")
+        return true;
+      }
+      return false;
+    } catch(e) {
+      console.log("erro: ", e);
+      return false; // adicionado para tratar o erro e retornar um valor booleano
     }
-    
-    return false;
-  }
-    // inicio do scan 
-    async startScan() {
-        // Check camera permission
-        await BarcodeScanner.checkPermission({ force: true });
-          
-        // make background of WebView transparent
-        BarcodeScanner.hideBackground();
-          
-        const ionContent = document.querySelector('ion-content');
-        if (ionContent) {
-          ionContent.classList.remove('scanner-active');
-        }
-          
-        const result = await BarcodeScanner.startScan(); // start scanning and wait for a result
-          
-        // if conteudo
-        if (result.hasContent) {
-          console.log(result.content); // log the raw scanned content
-          this.router.navigate([result.content]); 
-        }
   }
 
-  async stopScan() {
+  async startScan(content_visibility: string) {
+    console.log("bora entrar no try")
+    try {
+      console.log("entremo no try")
+      const permission = await this.checkPermission();
+      if(!permission) {
+        return;
+      }
+      console.log("deu certo o checamento")
+
+      await BarcodeScanner.hideBackground();
+      document.querySelector('ion-content')?.classList.add('scanner-active');
+      content_visibility = 'hidden';
+
+      const result = await BarcodeScanner.startScan();
+
+      console.log(result);
+      BarcodeScanner.showBackground();
+
+      document.querySelector('ion-content')?.classList.remove('scanner-active');
+
+      content_visibility = '';
+
+      if(result?.hasContent) {
+        
+        console.log("deu bom")
+
+        console.log("saida do qr code: ", result.content)
+
+        this.router.navigate([result.content])
+      }
+    } catch(e) {
+      console.log(e);
+      this.stopScan(content_visibility);
+    }
+  }
+
+  async stopScan(content_visibility: string) {
     BarcodeScanner.showBackground();
     BarcodeScanner.stopScan();
-    const ionContent = document.querySelector('ion-content');
-
-    if (ionContent) {
-      ionContent.classList.remove('scanner-active');
-    }
+    document.querySelector('ion-content')?.classList.remove('scanner-active');
+    content_visibility = '';
   }
 }

@@ -1,4 +1,4 @@
-<ion-menu contentId="my-content" class="Aba-menu">
+<ion-menu contentId="my-content" class="Aba-menu" [style.visibility]="content_visibility">
   <div class="menu">
 
     <div class="botao">
@@ -31,7 +31,7 @@
 
 </ion-menu>
 
-<ion-header>
+<ion-header [style.visibility]="content_visibility">
   <ion-toolbar>
 
     <ion-buttons slot="start">
@@ -42,9 +42,7 @@
 </ion-header>
 
 <!----------------------------------------------- content -------------------------------------------------->
-<ion-content id="my-content" class="content">
-
-    <!-- Adicionando um componente de pesquisa com placeholder -->
+<ion-content id="my-content" class="content" [style.visibility]="content_visibility">
 
     <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  placeholder="Procurar loja"></ion-searchbar>  
 
@@ -71,7 +69,7 @@
 
 </ion-content>
 
-<ion-footer>
+<ion-footer [style.visibility]="content_visibility">
   <ion-toolbar>
     
     <div class="footer">

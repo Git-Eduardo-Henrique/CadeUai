@@ -4,6 +4,8 @@ import { Component, OnInit } from '@angular/core';
 import { CameraService } from '../services/camera.service';
 import { DatabaseService } from '../services/database.service';
 
+import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -11,6 +13,8 @@ import { DatabaseService } from '../services/database.service';
 })
 
 export class HomePage implements OnInit{
+
+  content_visibility = ''
 
   public list_is_open = false
 
@@ -54,10 +58,6 @@ export class HomePage implements OnInit{
     }
   }
 
-  async startScanner() {
-    this.camera.startScan()
-  }
-
   pesquisar_lojas(event: any){
     const resul1 = event.target.value.toLowerCase()
   
@@ -70,8 +70,12 @@ export class HomePage implements OnInit{
     }
   
   }
+
+  async startScanner() {
+    this.camera.startScan(this.content_visibility)
+  }
  
   ionViewWillLeave() { 
-    this.camera.stopScan()
+    this.camera.stopScan(this.content_visibility)
   }
 }

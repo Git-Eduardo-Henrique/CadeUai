@@ -7,15 +7,16 @@ templateUrl: './selecionar-mapa.page.html',
 styleUrls: ['./selecionar-mapa.page.scss'],
 })
 export class SelecionarMapaPage {
+  content_visibility = ''
 
 constructor(private camera: CameraService) {}
 
 async startScan() {
-  this.camera.startScan()
+  this.camera.startScan(this.content_visibility)
 }
 
 ionViewWillLeave(){
-  this.camera.stopScan()
+  this.camera.stopScan(this.content_visibility)
 }
 
 }
