@@ -1,21 +1,21 @@
-<ion-menu contentId="my-content" class="Aba-menu" [style.visibility]="content_visibility">
+
+<!-- menu do app  -->
+<ion-menu contentId="my-content" class="Aba-menu" [style.visibility]="content_visibility" mode="ios">
   <div class="menu">
 
-    <div class="botao">
-      <ion-item lines="none" routerLink="/configu" class="fundo">
-        <ion-icon name="settings"  slot="start" class="icon"></ion-icon>
-        <ion-label class="text">Configurações</ion-label>
-      </ion-item>
-    </div>
-    
-    <ion-item lines="none" routerLink="/entradas-map" class="fundo">
-      <ion-icon name="map" slot="start" class="icon"></ion-icon>
-      <ion-label class="text">Mapas Salvos</ion-label>
+    <ion-item lines="none" routerLink="/configu" class="menu_buttons">
+      <ion-icon name="settings"  slot="start" class="menu_buttons_icon"></ion-icon>
+      <ion-label class="menu_buttons_label">Configurações</ion-label>
+    </ion-item>
+  
+    <ion-item lines="none" routerLink="/entradas-map" class="menu_buttons">
+      <ion-icon name="save" slot="start" class="menu_buttons_icon"></ion-icon>
+      <ion-label class="menu_buttons_label">Mapas Salvos</ion-label>
     </ion-item>
 
-    <ion-item lines="none" routerLink="/suporte" class="fundo">
-      <ion-icon name="chatbubbles" slot="start" class="icon"></ion-icon>
-      <ion-label class="text">Suporte</ion-label>
+    <ion-item lines="none" routerLink="/suporte" class="menu_buttons">
+      <ion-icon name="chatbubbles" slot="start" class="menu_buttons_icon"></ion-icon>
+      <ion-label class="menu_buttons_label">Suporte</ion-label>
     </ion-item>
 
 
@@ -27,36 +27,42 @@
 
 </ion-menu>
 
-<ion-header [style.visibility]="content_visibility">
-  <ion-toolbar>
+<!-- cabeçalho -->
+<ion-header [style.visibility]="content_visibility" mode="ios">
+  <ion-toolbar class="header" mode="ios">
 
-    <ion-buttons slot="start">
-      <ion-menu-button ></ion-menu-button>
+    <ion-buttons slot="start" mode="ios">
+      <ion-menu-button class="header_menu_button" mode="ios"></ion-menu-button>
     </ion-buttons>
 
   </ion-toolbar>
 </ion-header>
 
 <!----------------------------------------------- content -------------------------------------------------->
-<ion-content id="my-content" class="content" [style.visibility]="content_visibility">
+<ion-content id="my-content" class="content" [style.visibility]="content_visibility" mode="ios">
 
-    <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  placeholder="Procurar loja"></ion-searchbar>  
+    <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
+    <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
+      placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
+    </ion-searchbar>  
 
-    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" zoom id="img_map">
-      <ion-slide>
-        <div class="swiper-zoom-container">
-           <img src="{{image_path}}">
-        </div>
+    <!-- ion slide para a imagem do mapa dar zoom -->
+    <!-- so aparece quando a lista de lojas não esta aberta  -->
+    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
+      <ion-slide mode="ios">
+          <img  src="{{image_path}}" mode="ios"> 
       </ion-slide>
     </ion-slides>
 
-    <div *ngIf="list_is_open"  class="setor_buttons">
+    <div *ngIf="list_is_open" >
 
-      <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja)" lines="full">
-        <ion-thumbnail slot="start">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+      <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja)" lines="full" 
+      class="lista_loja_buttons" mode="ios">
+
+        <ion-thumbnail slot="start" mode="ios">
+          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" mode="ios" />
         </ion-thumbnail>
-        <ion-label>{{listamapas.nomeloja}}</ion-label>
+        <ion-label mode="ios">{{listamapas.nomeloja}}</ion-label>
       </ion-item>
 
     </div>
@@ -65,30 +71,36 @@
 
 </ion-content>
 
+<!----------------------------------------------- footer -------------------------------------------------->
 <ion-footer [style.visibility]="content_visibility">
-  <ion-toolbar>
-    
-    <div class="footer">
+  <ion-toolbar class="footer_toolbar" mode="ios">
 
+    <div class="footer_div">
 
-      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large">
-        <ion-icon name="navigate-circle"></ion-icon>
+      <!-- botao da lista de lojas -->
+      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large" class="footer_buttons" mode="ios">
+        <ion-icon name="map" class="footer_buttons_icon"></ion-icon>
       </ion-button>
 
-      <ion-fab-button (click)="startScanner()">
-        <ion-icon name="camera"></ion-icon>
-      </ion-fab-button>
-
-      <ion-button slot="end" fill="clear" size="large" id="news-modal">
-        <ion-icon name="newspaper"></ion-icon>
+      <!-- botão de ler qr code -->
+      <ion-button (click)="startScanner()" fill="clear" size="large" class="footer_button_scan" mode="ios"> 
+        <ion-icon name="camera" class="footer_button_scan_icon"></ion-icon>
       </ion-button>
+
+      <!-- botão de noticias -->
+      <ion-button slot="end" fill="clear" size="large" id="news-modal" class="footer_buttons" mode="ios">
+        <ion-icon name="newspaper" class="footer_buttons_icon"></ion-icon>
+      </ion-button>
+
     </div>
 
   </ion-toolbar>
+
 </ion-footer>
 
-<ion-modal #modal trigger="news-modal" [initialBreakpoint]="0.50" [breakpoints]="[0, 0.25, 0.5, 0.75]">
-  <ng-template>
+<!-- modal para as noticias de promoções e etc -->
+<ion-modal #modal trigger="news-modal" [initialBreakpoint]="0.50" [breakpoints]="[0, 0.25, 0.5, 0.75]" mode="ios">
+  <ng-template mode="ios">
    news
   </ng-template>
 </ion-modal>
