@@ -7,9 +7,9 @@ templateUrl: './selecionar-mapa.page.html',
 styleUrls: ['./selecionar-mapa.page.scss'],
 })
 export class SelecionarMapaPage {
-  content_visibility = ''
 
 constructor(private camera: CameraService) {}
+content_visibility = ""
 
 async startScan() {
   this.camera.startScan(this.content_visibility)
