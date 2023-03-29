@@ -1,6 +1,8 @@
 import { Component, OnDestroy } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 // import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
-import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
+import { CameraService } from '../services/camera.service';
+import { DatabaseService } from '../services/database.service';
 
 @Component({
   selector: 'app-home',
@@ -8,72 +10,68 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
   styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnDestroy {
+  content_visibility = ''
 
-  // https://www.npmjs.com/package/angularx-qrcode
-  qrCodeString = 'This is a secret qr code message';
-  scannedResult: any;
-  content_visibility = '';
+  public list_is_open = false
 
-  constructor(
-    // private barcodeScanner: BarcodeScanner
-    ) {}
+  public listamapas = this.database.arraymapas
 
-  // startScan() {
-  //   this.barcodeScanner.scan().then(barcodeData => {
-  //     console.log('Barcode data', barcodeData);
-  //     this.scannedResult = barcodeData?.text;
-  //    }).catch(err => {
-  //        console.log('Error', err);
-  //    });
-  // }
+  public image_path =  '' // armazena local do arquivo da imagem
 
-  async checkPermission() {
-    try {
-      // check or request permission
-      const status = await BarcodeScanner.checkPermission({ force: true });
-      if (status.granted) {
-        // the user granted permission
-        return true;
-      }
-      return false;
-    } catch(e) {
-      console.log(e);
+  // opções para dar zoom a imagem no slide
+  sliderOpt = {
+    zoom: {
+      maxRatio: 3.5,
     }
+  } 
+  
+  constructor(
+    private camera : CameraService,
+    private database : DatabaseService,
+    private route : ActivatedRoute
+  ) {}
+
+  ngOnInit() {
+    var id: any = String(this.route.snapshot.paramMap.get('id'))
+    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.png`
+  }
+
+  routeSelect(loja: string){
+    // coleta o id da pagina e monstra a imagem da rota até o setor
+
+    var id: any = String(this.route.snapshot.paramMap.get('id'))
+    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.png`
+
+    this.list_is_open = false
+  }
+
+  checar_lista(){
+    if (this.list_is_open){
+      this.list_is_open = false
+    }
+    else{
+      this.list_is_open = true
+    }
+  }
+
+  pesquisar_lojas(event: any){
+    const resul1 = event.target.value.toLowerCase()
+  
+    if (resul1 != ''){
+      this.listamapas = this.listamapas.filter(item => item.nomeloja.toLowerCase().indexOf(resul1) > -1)
+    }
+  
+    else {
+      this.listamapas = this.database.arraymapas
+    }
+  
   }
 
   async startScan() {
-    try {
-      const permission = await this.checkPermission();
-      if(!permission) {
-        return;
-      }
-      await BarcodeScanner.hideBackground();
-      document.querySelector('body').classList.add('scanner-active');
-      this.content_visibility = 'hidden';
-      const result = await BarcodeScanner.startScan();
-      console.log(result);
-      BarcodeScanner.showBackground();
-      document.querySelector('body').classList.remove('scanner-active');
-      this.content_visibility = '';
-      if(result?.hasContent) {
-        this.scannedResult = result.content;
-        console.log(this.scannedResult);
-      }
-    } catch(e) {
-      console.log(e);
-      this.stopScan();
-    }
+    this.camera.startScan(this.content_visibility)
   }
-
-  stopScan() {
-    BarcodeScanner.showBackground();
-    BarcodeScanner.stopScan();
-    document.querySelector('body').classList.remove('scanner-active');
-    this.content_visibility = '';
+ 
+  ngOnDestroy() { 
+    this.camera.stopScan(this.content_visibility)
   }
-
-  ngOnDestroy(): void {
-      this.stopScan();
-  }
-
 }
