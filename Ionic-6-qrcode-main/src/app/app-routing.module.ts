@@ -15,6 +15,22 @@ const routes: Routes = [
     path: 'tela-inicio',
     loadChildren: () => import('./pages/tela-inicio/tela-inicio.module').then( m => m.TelaInicioPageModule)
   },
+  {
+    path: 'configuracoes',
+    loadChildren: () => import('./pages/configuracoes/configuracoes.module').then( m => m.ConfiguracoesPageModule)
+  },
+  {
+    path: 'mapas-salvos',
+    loadChildren: () => import('./pages/mapas-salvos/mapas-salvos.module').then( m => m.MapasSalvosPageModule)
+  },
+  {
+    path: 'sobre',
+    loadChildren: () => import('./pages/sobre/sobre.module').then( m => m.SobrePageModule)
+  },
+  {
+    path: 'suporte',
+    loadChildren: () => import('./pages/suporte/suporte.module').then( m => m.SuportePageModule)
+  },
 ];
 
 @NgModule({

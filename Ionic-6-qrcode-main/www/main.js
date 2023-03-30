@@ -31,6 +31,22 @@ const routes = [
         path: 'tela-inicio',
         loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor-community_barcode-scanner_dist_esm_index_js"), __webpack_require__.e("src_app_pages_tela-inicio_tela-inicio_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/tela-inicio/tela-inicio.module */ 7883)).then(m => m.TelaInicioPageModule)
     },
+    {
+        path: 'configuracoes',
+        loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_configuracoes_configuracoes_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ./pages/configuracoes/configuracoes.module */ 278)).then(m => m.ConfiguracoesPageModule)
+    },
+    {
+        path: 'mapas-salvos',
+        loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_mapas-salvos_mapas-salvos_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ./pages/mapas-salvos/mapas-salvos.module */ 579)).then(m => m.MapasSalvosPageModule)
+    },
+    {
+        path: 'sobre',
+        loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_sobre_sobre_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ./pages/sobre/sobre.module */ 4701)).then(m => m.SobrePageModule)
+    },
+    {
+        path: 'suporte',
+        loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_suporte_suporte_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ./pages/suporte/suporte.module */ 1354)).then(m => m.SuportePageModule)
+    },
 ];
 let AppRoutingModule = class AppRoutingModule {
 };
