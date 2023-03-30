@@ -37,6 +37,19 @@ div{
     flex-direction: row;
     margin-left: 10px;
 }
+ion-item{
+    cursor: pointer;
+    font-size: 26px;
+    // margin-left: 15px;
+
+    font-family: Sans-serif;
+    font-weight: 100;
+    font-size: 24px;
+    line-height: 31px;
+
+    --background: #1E3140;
+    --color:#fff;
+}
 
 
 .div_title{
@@ -81,6 +94,14 @@ a{
     border-bottom: 1px solid black;
 }
 
-.comp{
-    margin: 22px;
+
+
+.header{
+    --background: #0b1d2b;
+    --color: #fff;
+}
+
+.header-back{
+    padding-left: 0.5rem;
+    --color: #fff;
 }

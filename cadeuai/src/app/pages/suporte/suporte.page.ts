@@ -13,13 +13,6 @@ export class SuportePage implements OnInit {
   ngOnInit() {
   }
 
-  mudar_click(){
-    if (this.clicado){
-      this.clicado = false
-    }
-    else{
-      this.clicado = true
-    }
-  }
+  
 
 }

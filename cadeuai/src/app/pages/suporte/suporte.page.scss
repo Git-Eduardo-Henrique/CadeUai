@@ -3,9 +3,9 @@
     max-width: 100%;
     padding: 20px;
     
-    
     .question {
         font-size: 1.2rem;
+
     }
     
     .answer {
@@ -29,7 +29,7 @@
 
 .title{
 
-    font-family: Sans-serif;
+    font-family: sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 31px;
@@ -59,12 +59,34 @@
 
 .pergunta{
     padding: 2px 2px;
+    background: transparent;
     margin-top: 3.4em;
     display: grid;
-    background-color:  #1E3140;
 }
 
 .pergunta2{
-    border: #122736 3px solid;
+    font-size: large;
+    color: #FFFFFF;
+    border: #05596e 3px solid;
     border-radius: 3em;
+    --background: #122736;
 }
+
+.accordion{
+    background: #1E3140;
+   
+    padding-top: 0.5rem;
+    filter:none;
+}
+
+.header{
+    --background: #0b1d2b;
+    --color: #fff;
+}
+
+.header-back{
+    padding-left: 0.5rem;
+    --color: #fff;
+}
+
+    

@@ -1,8 +1,9 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
+
+<ion-header class="header">
+  <ion-toolbar mode="ios" class="header">
     
-    <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+    <ion-buttons slot="start" >
+      <ion-back-button class="header-back" text="" icon="arrow-back"></ion-back-button>
     </ion-buttons>
 
     <ion-title>
@@ -11,20 +12,20 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
+<ion-content [fullscreen]="true" mode="ios" >
   <body>
 
     <!----------------------------- app ---------------------------------->
     <div  class="div_title" lines="none">
-      <h3 class="title">Aplicativo</h3>
+      <h3 class="title">Geral</h3>
     </div>
     
   
-    <div lines="full">
-      <img src="../../../assets/icon/notif.png" alt="" class="icon">
+    <ion-item lines="full">
+      <img src="../../../assets/icon/notif.png" alt="" class="icon" slot="start">
       <ion-label class="comp">Notificações</ion-label>
       <ion-toggle slot="end" [checked]="true" color="medium"></ion-toggle>
-    </div>
+    </ion-item>
 
     <div lines="full" slot="start" routerLink="/sobre">
       <img src="../../../assets/icon/sobre.png" alt="" class="icon">

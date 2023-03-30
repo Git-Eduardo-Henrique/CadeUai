@@ -12,9 +12,9 @@
 <ion-content mode="ios" class="content">
 
   <ion-card *ngIf="!open" class="content-card" (click)="change_open()">
-    <img alt="Silhouette of mountains" src="../../../assets/map-shopping/shopping-serra-sul.jpg" />
+    <img class="imgcard" alt="Silhouette of mountains" src="../../../assets/map-shopping/shopping-serra-sul.jpg" />
     <ion-card-header>
-      <ion-card-title>SerraSul Shopping</ion-card-title>
+      <ion-card-title class="content-card-title">SerraSul Shopping</ion-card-title>
     </ion-card-header>
   
     <ion-card-content>
@@ -26,28 +26,28 @@
 
   <div *ngIf="open" class="div-entradas">
 
-    <ion-item class="entradas" routerLink="/home/1">
+    <ion-item class="entradas" routerLink="/home/1" lines="none">
       <ion-thumbnail slot="start">
         <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
       </ion-thumbnail>
       <ion-label >Entrada 1</ion-label>
     </ion-item>
  
-    <ion-item class="entradas" routerLink="/home/2">
+    <ion-item class="entradas" routerLink="/home/2" lines="none">
       <ion-thumbnail slot="start">
         <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
       </ion-thumbnail>
       <ion-label >Entrada 2</ion-label>
     </ion-item>
 
-    <ion-item class="entradas" routerLink="/home/4">
+    <ion-item class="entradas" routerLink="/home/4" lines="none">
       <ion-thumbnail slot="start">
         <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
       </ion-thumbnail>
       <ion-label >Entrada 3</ion-label>
     </ion-item>
 
-    <ion-item class="entradas" routerLink="/home/3">
+    <ion-item class="entradas" routerLink="/home/3" lines="none">
       <ion-thumbnail slot="start">
         <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
       </ion-thumbnail>
