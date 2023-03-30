@@ -8,42 +8,29 @@ const routes: Routes = [
   },
   {
     path: '',
-    redirectTo: 'selecionar-mapa',
+    redirectTo: 'tela-inicio',
     pathMatch: 'full'
   },
   {
-    path: 'database',
-    loadChildren: () => import('./pages/database/database.module').then( m => m.DatabasePageModule)
+    path: 'tela-inicio',
+    loadChildren: () => import('./pages/tela-inicio/tela-inicio.module').then( m => m.TelaInicioPageModule)
   },
   {
-    path: 'configu',
-    loadChildren: () => import('./pages/configu/configu.module').then( m => m.ConfiguPageModule)
+    path: 'configuracoes',
+    loadChildren: () => import('./pages/configuracoes/configuracoes.module').then( m => m.ConfiguracoesPageModule)
   },
   {
-    path: 'contatos',
-    loadChildren: () => import('./pages/contatos/contatos.module').then( m => m.ContatosPageModule)
+    path: 'mapas-salvos',
+    loadChildren: () => import('./pages/mapas-salvos/mapas-salvos.module').then( m => m.MapasSalvosPageModule)
   },
   {
-    path: 'notificacao',
-    loadChildren: () => import('./pages/notificacao/notificacao.module').then( m => m.NotificacaoPageModule)
-  },
-  {
-    path: 'entradas-map',
-    loadChildren: () => import('./pages/entradas-map/entradas-map.module').then( m => m.EntradasMapPageModule)
-  },
-  {
-    path: 'selecionar-mapa',
-    loadChildren: () => import('./pages/selecionar-mapa/selecionar-mapa.module').then( m => m.SelecionarMapaPageModule)
+    path: 'sobre',
+    loadChildren: () => import('./pages/sobre/sobre.module').then( m => m.SobrePageModule)
   },
   {
     path: 'suporte',
     loadChildren: () => import('./pages/suporte/suporte.module').then( m => m.SuportePageModule)
-  },  {
-    path: 'sobre',
-    loadChildren: () => import('./pages/sobre/sobre.module').then( m => m.SobrePageModule)
   },
-
-
 ];
 
 @NgModule({

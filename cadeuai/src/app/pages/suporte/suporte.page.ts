@@ -11,8 +11,8 @@ export class SuportePage implements OnInit {
   constructor() { }
 
   ngOnInit() {
-    
   }
+
   mudar_click(){
     if (this.clicado){
       this.clicado = false

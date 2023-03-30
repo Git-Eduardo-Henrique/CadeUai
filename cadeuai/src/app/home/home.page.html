@@ -1,14 +1,14 @@
 
 <!-- menu do app  -->
-<ion-menu contentId="my-content" class="Aba-menu" [style.visibility]="content_visibility" mode="ios">
+<ion-menu contentId="my-content" class="Aba-menu" mode="ios">
   <div class="menu">
 
-    <ion-item lines="none" routerLink="/configu" class="menu_buttons">
+    <ion-item lines="none" routerLink="/configuracoes" class="menu_buttons">
       <ion-icon name="settings"  slot="start" class="menu_buttons_icon"></ion-icon>
       <ion-label class="menu_buttons_label">Configurações</ion-label>
     </ion-item>
   
-    <ion-item lines="none" routerLink="/entradas-map" class="menu_buttons">
+    <ion-item lines="none" routerLink="/mapas-salvos" class="menu_buttons">
       <ion-icon name="save" slot="start" class="menu_buttons_icon"></ion-icon>
       <ion-label class="menu_buttons_label">Mapas Salvos</ion-label>
     </ion-item>
@@ -29,6 +29,7 @@
 
 <!-- cabeçalho -->
 <ion-header [style.visibility]="content_visibility" mode="ios">
+  
   <ion-toolbar class="header" mode="ios">
 
     <ion-buttons slot="start" mode="ios">
@@ -36,6 +37,7 @@
     </ion-buttons>
 
   </ion-toolbar>
+
 </ion-header>
 
 <!----------------------------------------------- content -------------------------------------------------->
@@ -83,7 +85,7 @@
       </ion-button>
 
       <!-- botão de ler qr code -->
-      <ion-button (click)="startScanner()" fill="clear" size="large" class="footer_button_scan" mode="ios"> 
+      <ion-button (click)="startScan()" fill="clear" size="large" class="footer_button_scan" mode="ios"> 
         <ion-icon name="camera" class="footer_button_scan_icon"></ion-icon>
       </ion-button>
 

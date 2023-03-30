@@ -1,0 +1,61 @@
+<ion-header mode="ios" class="header">
+  <ion-toolbar class="header">
+
+    <ion-buttons slot="start">
+      <ion-back-button class="header-back" text="" icon="arrow-back"></ion-back-button>
+    </ion-buttons>
+    
+    <ion-title>Mapas Salvos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content mode="ios" class="content">
+
+  <ion-card *ngIf="!open" class="content-card" (click)="change_open()">
+    <img alt="Silhouette of mountains" src="../../../assets/map-shopping/shopping-serra-sul.jpg" />
+    <ion-card-header>
+      <ion-card-title>SerraSul Shopping</ion-card-title>
+    </ion-card-header>
+  
+    <ion-card-content>
+      O MAIOR E MAIS COMPLETO SHOPPING DO SUL DE MINAS
+    </ion-card-content>
+  </ion-card>
+
+
+
+  <div *ngIf="open" class="div-entradas">
+
+    <ion-item class="entradas" routerLink="/home/1">
+      <ion-thumbnail slot="start">
+        <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+      </ion-thumbnail>
+      <ion-label >Entrada 1</ion-label>
+    </ion-item>
+ 
+    <ion-item class="entradas" routerLink="/home/2">
+      <ion-thumbnail slot="start">
+        <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+      </ion-thumbnail>
+      <ion-label >Entrada 2</ion-label>
+    </ion-item>
+
+    <ion-item class="entradas" routerLink="/home/4">
+      <ion-thumbnail slot="start">
+        <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+      </ion-thumbnail>
+      <ion-label >Entrada 3</ion-label>
+    </ion-item>
+
+    <ion-item class="entradas" routerLink="/home/3">
+      <ion-thumbnail slot="start">
+        <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" />
+      </ion-thumbnail>
+      <ion-label >praça</ion-label>
+    </ion-item>
+
+  </div>
+ 
+
+</ion-content>
+

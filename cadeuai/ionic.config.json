@@ -1,5 +1,5 @@
 {
-  "name": "ionic-app-base",
+  "name": "qr-code-app",
   "integrations": {
     "capacitor": {}
   },
