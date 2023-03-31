@@ -9,7 +9,7 @@ import { LocalNotifications, NotificationChannel } from '@capacitor/local-notifi
   styleUrls: ['./configuracoes.page.scss'],
 })
 export class ConfiguracoesPage implements OnInit {
-  isNotificationBlocked: boolean = false;
+  isNotificationBlocked: true;
 
   constructor() {}
 
