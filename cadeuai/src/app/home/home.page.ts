@@ -6,6 +6,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { ModalController, Platform } from '@ionic/angular';
 
+import { LocalNotifications } from '@capacitor/local-notifications';
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -36,6 +38,7 @@ export class HomePage implements OnDestroy {
     private router: Router,
     private modalController: ModalController
   ) {
+    this.notificacao()
   }
 
   ngOnInit() {
@@ -125,4 +128,20 @@ export class HomePage implements OnDestroy {
       this.stopScan();
   }
 
+  async notificacao(){
+    await LocalNotifications.schedule({
+      notifications: [
+        {
+          title: 'Título da notificação',
+          body: 'Corpo da notificação',
+          id: 1,
+          schedule: { at: new Date(Date.now() + 1000 * 5) },
+          sound: null,
+          attachments: null,
+          actionTypeId: '',
+          extra: null
+        }
+      ]
+    });
+  }
 }

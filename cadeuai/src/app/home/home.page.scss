@@ -46,27 +46,28 @@
     --border-radius: 0.5rem;
     --background: #0b1d2b;
     --color: #fff;
+    position: relative;
+    z-index: 2; /* defina um z-index maior do que a classe .img_map */
   }
   
   .img_map{
-    height: 30rem;
+    position: absolute;
+    top: 50px; /* ajuste a altura para que não cubra a barra de pesquisa */
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1; /* defina um z-index menor do que a classe .content_searchbar */
   }
-
-
-  @media screen  and (min-width: 600px) {
-    .img_map{
-
-      height: 40rem;
-    }
-    
+  
+  .img_map img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: relative;
+    z-index: -1;
   }
-  @media screen  and (min-width: 400px) {
-    .img_map{
+  
 
-      height: 43rem;
-    }
-    
-  }
   .lista_loja_buttons{
     display: flex;
     flex-direction: column;

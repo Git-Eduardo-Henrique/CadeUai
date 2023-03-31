@@ -45,16 +45,16 @@
 
     <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
     <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
-      placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
-    </ion-searchbar>  
+  placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
+</ion-searchbar>  
 
-    <!-- ion slide para a imagem do mapa dar zoom -->
-    <!-- so aparece quando a lista de lojas não esta aberta  -->
-    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
-      <ion-slide mode="ios">
-          <img  src="{{image_path}}" mode="ios"> 
-      </ion-slide>
-    </ion-slides>
+<!-- ion slide para a imagem do mapa dar zoom -->
+<!-- so aparece quando a lista de lojas não esta aberta  -->
+<ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
+  <ion-slide mode="ios">
+      <img  src="{{image_path}}" mode="ios"> 
+  </ion-slide>
+</ion-slides>
 
     <div *ngIf="list_is_open" >
 

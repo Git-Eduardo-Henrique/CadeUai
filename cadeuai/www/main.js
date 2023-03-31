@@ -20,7 +20,7 @@ __webpack_require__.r(__webpack_exports__);
 const routes = [
     {
         path: 'home/:id',
-        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor-community_barcode-scanner_dist_esm_index_js"), __webpack_require__.e("src_app_home_home_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./home/home.module */ 3467)).then(m => m.HomePageModule)
+        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("common"), __webpack_require__.e("src_app_home_home_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./home/home.module */ 3467)).then(m => m.HomePageModule)
     },
     {
         path: '',
@@ -29,11 +29,11 @@ const routes = [
     },
     {
         path: 'tela-inicio',
-        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor-community_barcode-scanner_dist_esm_index_js"), __webpack_require__.e("src_app_pages_tela-inicio_tela-inicio_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/tela-inicio/tela-inicio.module */ 7883)).then(m => m.TelaInicioPageModule)
+        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("common"), __webpack_require__.e("src_app_pages_tela-inicio_tela-inicio_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/tela-inicio/tela-inicio.module */ 7883)).then(m => m.TelaInicioPageModule)
     },
     {
         path: 'configuracoes',
-        loadChildren: () => __webpack_require__.e(/*! import() */ "src_app_pages_configuracoes_configuracoes_module_ts").then(__webpack_require__.bind(__webpack_require__, /*! ./pages/configuracoes/configuracoes.module */ 278)).then(m => m.ConfiguracoesPageModule)
+        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor_core_dist_index_js"), __webpack_require__.e("src_app_pages_configuracoes_configuracoes_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/configuracoes/configuracoes.module */ 278)).then(m => m.ConfiguracoesPageModule)
     },
     {
         path: 'mapas-salvos',
@@ -83,7 +83,8 @@ __webpack_require__.r(__webpack_exports__);
 
 
 let AppComponent = class AppComponent {
-    constructor() { }
+    constructor() {
+    }
 };
 AppComponent.ctorParameters = () => [];
 AppComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__decorate)([
@@ -130,8 +131,7 @@ AppModule = (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__decorate)([
         declarations: [_app_component__WEBPACK_IMPORTED_MODULE_0__.AppComponent],
         imports: [_angular_platform_browser__WEBPACK_IMPORTED_MODULE_4__.BrowserModule, _ionic_angular__WEBPACK_IMPORTED_MODULE_5__.IonicModule.forRoot(), _app_routing_module__WEBPACK_IMPORTED_MODULE_1__.AppRoutingModule],
         providers: [
-            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_6__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_5__.IonicRouteStrategy },
-            // BarcodeScanner
+            { provide: _angular_router__WEBPACK_IMPORTED_MODULE_6__.RouteReuseStrategy, useClass: _ionic_angular__WEBPACK_IMPORTED_MODULE_5__.IonicRouteStrategy }
         ],
         bootstrap: [_app_component__WEBPACK_IMPORTED_MODULE_0__.AppComponent],
     })

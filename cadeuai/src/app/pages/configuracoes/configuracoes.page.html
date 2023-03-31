@@ -24,7 +24,9 @@
     <ion-item lines="full">
       <img src="../../../assets/icon/notif.png" alt="" class="icon" slot="start">
       <ion-label class="comp">Notificações</ion-label>
-      <ion-toggle [(ngModel)]="valorcheck" (ionChange)="toggleNotifications()"></ion-toggle>
+      <ion-toggle [(ngModel)]="isNotificationEnabled" (ionChange)="toggleNotification()">
+        <ion-label>{{ isNotificationEnabled ? 'Notificações ativadas' : 'Notificações desativadas' }}</ion-label>
+      </ion-toggle>
     </ion-item>
 
     <ion-item lines="full" routerLink="/sobre">
