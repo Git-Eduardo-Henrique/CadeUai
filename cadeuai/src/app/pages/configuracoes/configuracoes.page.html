@@ -24,14 +24,13 @@
     <ion-item lines="full">
       <img src="../../../assets/icon/notif.png" alt="" class="icon" slot="start">
       <ion-label class="comp">Notificações</ion-label>
-      <ion-toggle slot="end" [checked]="true" color="medium"></ion-toggle>
+      <ion-toggle [(ngModel)]="valorcheck" (ionChange)="toggleNotifications()"></ion-toggle>
     </ion-item>
 
-    <div lines="full" slot="start" routerLink="/sobre">
-      <img src="../../../assets/icon/sobre.png" alt="" class="icon">
+    <ion-item lines="full" routerLink="/sobre">
+      <img src="../../../assets/icon/sobre.png"  slot="start" class="icon">
       <ion-label class="comp">Sobre</ion-label>
-      <img src="../../../assets/icon/seta.png" alt="" class="seta">
-    </div>
+    </ion-item>
 
   </body>
 </ion-content>

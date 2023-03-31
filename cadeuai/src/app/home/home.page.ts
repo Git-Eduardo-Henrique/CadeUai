@@ -4,7 +4,8 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 import { DatabaseService } from '../services/database.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ModalController } from '@ionic/angular';
+import { ModalController, Platform } from '@ionic/angular';
+
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -34,7 +35,8 @@ export class HomePage implements OnDestroy {
     private route : ActivatedRoute,
     private router: Router,
     private modalController: ModalController
-  ) {}
+  ) {
+  }
 
   ngOnInit() {
     var id: any = String(this.route.snapshot.paramMap.get('id'))
@@ -74,15 +76,6 @@ export class HomePage implements OnDestroy {
   
   }
 
-  // async startScanner() {
-  //   // this.camera.startScan(this.content_visibility)
-  // }
- 
-  // ionViewWillLeave() { 
-  //   this.camera.stopScan(this.content_visibility)
-  // }
-
-  
   async checkPermission() {
     try {
       // check or request permission
