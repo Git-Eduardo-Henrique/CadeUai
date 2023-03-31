@@ -4,6 +4,7 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 import { DatabaseService } from '../services/database.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
+import { ModalController } from '@ionic/angular';
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
@@ -31,7 +32,8 @@ export class HomePage implements OnDestroy {
     // private camera : CameraService,
     private database : DatabaseService,
     private route : ActivatedRoute,
-    private router: Router
+    private router: Router,
+    private modalController: ModalController
   ) {}
 
   ngOnInit() {
@@ -46,6 +48,8 @@ export class HomePage implements OnDestroy {
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.png`
 
     this.list_is_open = false
+
+    this.modalController.dismiss()
   }
 
   checar_lista(){

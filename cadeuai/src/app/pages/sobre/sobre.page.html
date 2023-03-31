@@ -1,33 +1,51 @@
-<ion-header>
-  <ion-toolbar>
+<ion-header mode="ios" class="header">
+  <ion-toolbar class="header" mode="ios">
+
+    <ion-buttons slot="start">
+      <ion-back-button class="header-back" text="" icon="arrow-back"></ion-back-button>
+    </ion-buttons>
+
     <ion-title>sobre</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content class="content">
+<ion-content class="content" mode="ios">
 
-  <a href="https://www.trivago.com.br/">
-    <div lines="full" detail="false" >
-      <img src="../../../assets/icon/site.png" alt="" class="icon">
-      <ion-label class="comp">Site</ion-label>
-      <img src="../../../assets/icon/seta.png" alt="" class="seta">
-    </div>
-  </a>
+  <div class="content-items">
 
-  <div class="titulos">
-    <ion-label >Entre em contato</ion-label>
-  </div>
-  <div class="mensagem">
-    <ion-label >Caso precise de auxilio ou esteja com duvida em algo. entre em contato conosco nos envie um email com o assunto desejado.</ion-label>
-  </div>
-  <ion-label class="subtitulo">Email</ion-label>
- 
-  <ion-label class="email">Cadeuai@gmail.com</ion-label>
+    <ion-card class="cards">
+      <ion-card-content>
+        <p>O CadeUai é uma aplicação com o intuito de auxiliar a buscas dos clientes de estabelecimentos de 
+          grande porte, como shoppings, mercados ou eventos.</p>
+      </ion-card-content>
+    </ion-card>
 
-  <div class="divend" lines="full" slot="start">
-    <img src="../../../assets/icon/compartilhar.png" alt="" class="icon">
-    <ion-label class="comp">Recomendar o app</ion-label>
-    <img src="../../../assets/icon/seta.png" alt="" class="seta">
+    <ion-card class="cards">
+      <ion-card-content>
+        <p>Quer saber mais? Então acesse nosso site:</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-grid class="ion-align-items-center">
+      <ion-row>
+        <ion-col class="ion-text-center">
+
+          <ion-button href="https://www.trivago.com.br" class="cards-button">
+            <ion-icon name="git-network" slot="start"></ion-icon>
+           <ion-label>ir para o site</ion-label>
+          </ion-button>
+          
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+
+    <ion-card class="cards">
+      <ion-card-content>
+        <p>Ou nos envie um email para:</p>
+        <p class="card-4-lb">Cadeuai@gmail.com</p>
+      </ion-card-content>
+    </ion-card>
+    
   </div>
 
 </ion-content>
