@@ -46,7 +46,7 @@ export class HomePage implements OnDestroy {
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.png`
   }
 
-  routeSelect(loja: string){
+  routeSelect(loja: string, modal: boolean){
     // coleta o id da pagina e monstra a imagem da rota até o setor
 
     var id: any = String(this.route.snapshot.paramMap.get('id'))
@@ -54,7 +54,9 @@ export class HomePage implements OnDestroy {
 
     this.list_is_open = false
 
-    this.modalController.dismiss()
+    if (modal){
+      this.modalController.dismiss()
+    }
   }
 
   checar_lista(){
