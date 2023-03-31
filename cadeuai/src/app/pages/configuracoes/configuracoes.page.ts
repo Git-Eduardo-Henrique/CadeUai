@@ -11,7 +11,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 export class ConfiguracoesPage implements OnInit {
   valorcheck = true
 
-  constructor(private platform: Platform) {}
+  constructor() {}
 
   ngOnInit() {
   }
@@ -21,10 +21,10 @@ export class ConfiguracoesPage implements OnInit {
       await LocalNotifications.schedule({
         notifications: [
           {
-            title: 'Minha notificação',
-            body: 'Esta é a minha primeira notificação',
+            title: 'Promoção em Americanas (SerraSul Shopping)',
+            body: 'God of War Ragnarok de R$250 por R200',
             id: 1,
-            schedule: { at: new Date(Date.now() + 1000 * 5) },
+            schedule: { at: new Date(Date.now()) },
             sound: null,
             attachments: null,
             actionTypeId: '',
