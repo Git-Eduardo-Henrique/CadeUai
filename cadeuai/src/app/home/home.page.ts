@@ -15,8 +15,11 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 })
 export class HomePage implements OnDestroy {
 
-  scannedResult: any;
-  content_visibility = '';
+  content_visibility = ''
+  camera_visibility = 'hidden'
+
+  public camera_scan = false
+  public check = false
 
   public list_is_open = false
 
@@ -37,9 +40,7 @@ export class HomePage implements OnDestroy {
     private route : ActivatedRoute,
     private router: Router,
     private modalController: ModalController
-  ) {
-    this.notificacao()
-  }
+  ) {}
 
   ngOnInit() {
     var id: any = String(this.route.snapshot.paramMap.get('id'))
@@ -96,24 +97,42 @@ export class HomePage implements OnDestroy {
   }
 
   async startScan() {
+    this.camera_scan = true
+    this.check = false
     try {
+      // verifica se a camera esta com permição
       const permission = await this.checkPermission();
       if(!permission) {
         return;
       }
+
+      // remove o fundo dos elementos html
       await BarcodeScanner.hideBackground();
-      document.querySelector('body').classList.add('scanner-active');
       this.content_visibility = 'hidden';
+      this.camera_visibility = ''
+      document.querySelector('body').classList.add('scanner-active');
+
+      // le o qr code e guarda o valor 
       const result = await BarcodeScanner.startScan();
+
       console.log(result);
+
+      // mostra o fundo dos elementos html
       BarcodeScanner.showBackground();
       document.querySelector('body').classList.remove('scanner-active');
       this.content_visibility = '';
+      this.camera_visibility = 'hidden'
+
+      // apos a ler o qr code ele nevega o usuario para a pagina
       if(result?.hasContent) {
-        this.router.navigate([result.content])
-        console.log(result.content);
+        this.check = true
+        setTimeout(() => {
+          this.router.navigate([result.content])
+          console.log(result.content);
+        }, 1700);
       }
     } catch(e) {
+      // mostra o erro
       console.log(e);
       this.stopScan();
     }
@@ -123,27 +142,14 @@ export class HomePage implements OnDestroy {
     BarcodeScanner.showBackground();
     BarcodeScanner.stopScan();
     document.querySelector('body').classList.remove('scanner-active');
-    this.content_visibility = '';
+    this.content_visibility = ''
+    this.camera_visibility = 'hidden'
+
+    this.camera_scan = false
+    this.check = false
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy(){
       this.stopScan();
-  }
-
-  async notificacao(){
-    await LocalNotifications.schedule({
-      notifications: [
-        {
-          title: 'Título da notificação',
-          body: 'Corpo da notificação',
-          id: 1,
-          schedule: { at: new Date(Date.now() + 1000 * 5) },
-          sound: null,
-          attachments: null,
-          actionTypeId: '',
-          extra: null
-        }
-      ]
-    });
   }
 }

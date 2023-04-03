@@ -123,3 +123,42 @@
 .content-card-title{
   --color: #c91d2b;
 }
+
+// camera scan
+.footer_div_camera{
+  display: flex; 
+  justify-content: space-between;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.footer_toolbar_camera{
+  --background: black;
+}
+.button_camera_null{
+  --color:black;
+  --background: black;
+  height: 4rem;
+  width: 4rem;
+}
+
+.footer_buttons_icon_null{
+  height: 2rem;
+  width: 2rem;
+}
+.footer_button_scan_icon_camera {
+  height: 4rem;
+  width: 4rem;
+}
+.camera_label{
+  color: #fff;
+  display: flex;
+  justify-content: center;
+
+  font-family: Sans-serif;
+  font-weight: 100;
+  font-size: 1rem;
+}
+
+#img_check_true{
+  transform: scale(2.5);
+}

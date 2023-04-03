@@ -41,22 +41,23 @@
 </ion-header>
 
 <!----------------------------------------------- content -------------------------------------------------->
-<ion-content id="my-content" class="content" [style.visibility]="content_visibility" mode="ios">
+<ion-content id="my-content" class="content" mode="ios">
 
     <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
+
     <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
-  placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
-</ion-searchbar>  
+                    placeholder="Procurar loja" class="content_searchbar" mode="ios" [style.visibility]="content_visibility"> 
+    </ion-searchbar>
 
-<!-- ion slide para a imagem do mapa dar zoom -->
-<!-- so aparece quando a lista de lojas não esta aberta  -->
-<ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
-  <ion-slide mode="ios">
-      <img  src="{{image_path}}" mode="ios"> 
-  </ion-slide>
-</ion-slides>
+    <!-- ion slide para a imagem do mapa dar zoom -->
+    <!-- so aparece quando a lista de lojas não esta aberta  -->
+    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom [style.visibility]="content_visibility">
+      <ion-slide mode="ios">
+          <img  src="{{image_path}}" mode="ios"> 
+      </ion-slide>
+    </ion-slides>
 
-    <div *ngIf="list_is_open" >
+    <div *ngIf="list_is_open"  [style.visibility]="content_visibility">
 
       <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
       class="lista_loja_buttons" mode="ios">
@@ -69,31 +70,53 @@
 
     </div>
 
-
+    <img src="../../assets/icon/scan.png" alt="">
 
 </ion-content>
 
 <!----------------------------------------------- footer -------------------------------------------------->
-<ion-footer [style.visibility]="content_visibility">
-  <ion-toolbar class="footer_toolbar" mode="ios">
+<ion-footer >
+  <ion-toolbar *ngIf="!camera_scan" class="footer_toolbar" mode="ios" [style.visibility]="content_visibility">
 
-    <div class="footer_div">
+    <div class="footer_div" *ngIf="!camera_scan">
 
       <!-- botao da lista de lojas -->
-      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large" class="footer_buttons" mode="ios">
+      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large" class="footer_buttons">
         <ion-icon name="map" class="footer_buttons_icon"></ion-icon>
       </ion-button>
 
       <!-- botão de ler qr code -->
-      <ion-button (click)="startScan()" fill="clear" size="large" class="footer_button_scan" mode="ios"> 
-        <ion-icon name="camera" class="footer_button_scan_icon"></ion-icon>
+      <ion-button (click)="startScan()" fill="clear" size="large" class="footer_button_scan"> 
+        <ion-icon name="scan-circle" class="footer_button_scan_icon"></ion-icon>
       </ion-button>
 
       <!-- botão de noticias -->
-      <ion-button slot="end" fill="clear" size="large" id="news-modal" class="footer_buttons" mode="ios">
+      <ion-button slot="end" fill="clear" size="large" id="news-modal" class="footer_buttons" >
         <ion-icon name="newspaper" class="footer_buttons_icon"></ion-icon>
       </ion-button>
 
+    </div>
+
+  </ion-toolbar>
+
+  <ion-toolbar *ngIf="camera_scan" class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
+    <h3 class="camera_label">aponte a câmera ao qr code</h3>
+
+    <div class="footer_div_camera" [style.visibility]="camera_visibility">
+      <ion-button [style.visibility]="camera_visibility" class="footer_buttons" slot="start" fill="clear" (click)="stopScan()">
+        <ion-icon name="home" class="footer_buttons_icon"></ion-icon>
+      </ion-button>
+
+      <ion-thumbnail [style.visibility]="camera_visibility" fill="clear" class="footer_button_scan_icon_camera">
+        <!-- <ion-icon name="close-circle" class="footer_button_scan_icon_camera"></ion-icon> -->
+        <img src="../../assets/icon/not_check.png" alt="" *ngIf="!check">
+        <img src="../../assets/icon/check_!.gif" alt="" *ngIf="check" id="img_check_true">
+        <!-- *ngIf="check"  -->
+      </ion-thumbnail>
+      
+      <ion-button class="button_camera_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
+        <ion-icon name="thumbs-down" class="footer_buttons_icon_null"></ion-icon>
+      </ion-button>
     </div>
 
   </ion-toolbar>
