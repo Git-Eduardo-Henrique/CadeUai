@@ -28,8 +28,11 @@
  
 </ion-content>
 
+<img class="img_scan" src="../../assets/icon/scan.png"  [style.visibility]="camera_visibility">
+
 <ion-footer *ngIf="camera_scan">
-  <ion-toolbar class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
+  
+  <ion-toolbar *ngIf="camera_scan" class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
 
     <h3 class="camera_label">aponte a câmera para o QR code</h3>
 
@@ -40,8 +43,7 @@
 
       <ion-thumbnail [style.visibility]="camera_visibility" fill="clear" class="footer_button_scan_icon_camera">
         <!-- <ion-icon name="close-circle" class="footer_button_scan_icon_camera"></ion-icon> -->
-        <img src="../../assets/icon/not_check.png" alt="" *ngIf="!check">
-        <img src="../../assets/icon/check_!.gif" alt="" *ngIf="check" id="img_check_true">
+        <img src="../../assets/icon/loading.gif" class="img_footer_scan">
         <!-- *ngIf="check"  -->
       </ion-thumbnail>
       

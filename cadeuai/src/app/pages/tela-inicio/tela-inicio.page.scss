@@ -211,49 +211,101 @@ body {
         transform: translatex(-30px);
       }
     }
-   
-// camera
-    .footer_div_camera{
-      display: flex; 
-      justify-content: space-between;
-      padding-left: 1rem;
-      padding-right: 1rem;
-    }
-    .footer_toolbar_camera{
-      --background: black;
-    }
-    .button_camera_null{
-      --color:black;
-      --background: black;
-      height: 4rem;
-      width: 4rem;
-    }
-    
-    .footer_buttons_icon_null{
-      height: 2rem;
-      width: 2rem;
-    }
-    .footer_button_scan_icon_camera {
-      height: 4rem;
-      width: 4rem;
-    }
-    .camera_label{
-      color: #fff;
-    
-      font-family: Sans-serif;
-      font-weight: 100;
-      font-size: 1rem;
-    }
-    
-    #img_check_true{
-      transform: scale(2.5);
-    }
-
-      
+     // ------------------ footer -------------------------
+  .footer_toolbar{
+    --background: #1e3140
+  }
+  
+  .footer_div {
+    display: flex; 
+    justify-content: space-between;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .footer_buttons{
+    --color: #fff;
+    z-index: 2;
+  }
+  
   .footer_buttons_icon{
     height: 2rem;
     width: 2rem;
   }
-  .footer_buttons{
+  
+  .footer_button_scan{
     --color: #fff;
   }
+  
+  .footer_button_scan_icon {
+    height: 4rem;
+    width: 4rem;
+  }
+
+
+
+// camera scan
+.footer_div_camera{
+  display: flex; 
+  justify-content: space-between;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+.footer_toolbar_camera{
+  --background: black;
+}
+.button_camera_null{
+  --color:black;
+  --background: black;
+  height: 4rem;
+  width: 4rem;
+}
+
+.footer_buttons_icon_null{
+  height: 2rem;
+  width: 2rem;
+}
+.footer_button_scan_icon_camera {
+  height: 4rem;
+  width: 10rem;
+}
+.img_footer_scan{
+  transform: scale(2);
+  filter: drop-shadow( 0px 0px 4px #ffffff) brightness(40);
+}
+
+.camera_label{
+  color: #fff;
+  display: flex;
+  justify-content: center;
+
+  font-family: Sans-serif;
+  font-weight: 100;
+  font-size: 1rem;
+}
+
+#img_check_true{
+  transform: scale(2.5);
+}
+
+.img_scan {
+  position: absolute;
+
+  top: 15%;
+
+  animation: 1s img_scan infinite;
+}
+
+
+@keyframes img_scan{
+  0%, 100%{
+    transform: scale(0.7);
+  };
+  50%{
+    transform: scale(0.8);
+  }
+}
+.footer_toolbar_camera h3{
+  margin-right: -100%;
+  margin-left: 50%;
+}

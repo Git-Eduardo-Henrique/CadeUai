@@ -99,6 +99,7 @@
   
   .footer_button_scan{
     --color: #fff;
+    z-index: 2;
   }
   
   .footer_button_scan_icon {
@@ -147,8 +148,13 @@
 }
 .footer_button_scan_icon_camera {
   height: 4rem;
-  width: 4rem;
+  width: 10rem;
 }
+.img_footer_scan{
+  transform: scale(2);
+  filter: drop-shadow( 0px 0px 4px #ffffff) brightness(40);
+}
+
 .camera_label{
   color: #fff;
   display: flex;
@@ -161,4 +167,22 @@
 
 #img_check_true{
   transform: scale(2.5);
+}
+
+.img_scan {
+  position: absolute;
+
+  top: 15%;
+
+  animation: 1s img_scan infinite;
+}
+
+
+@keyframes img_scan{
+  0%, 100%{
+    transform: scale(0.7);
+  };
+  50%{
+    transform: scale(0.8);
+  }
 }
