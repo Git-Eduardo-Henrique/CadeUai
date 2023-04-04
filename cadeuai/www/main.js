@@ -20,7 +20,7 @@ __webpack_require__.r(__webpack_exports__);
 const routes = [
     {
         path: 'home/:id',
-        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor-community_barcode-scanner_dist_esm_index_js"), __webpack_require__.e("src_app_home_home_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./home/home.module */ 3467)).then(m => m.HomePageModule)
+        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("common"), __webpack_require__.e("src_app_home_home_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./home/home.module */ 3467)).then(m => m.HomePageModule)
     },
     {
         path: '',
@@ -29,7 +29,7 @@ const routes = [
     },
     {
         path: 'tela-inicio',
-        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_capacitor-community_barcode-scanner_dist_esm_index_js"), __webpack_require__.e("src_app_pages_tela-inicio_tela-inicio_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/tela-inicio/tela-inicio.module */ 7883)).then(m => m.TelaInicioPageModule)
+        loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("common"), __webpack_require__.e("src_app_pages_tela-inicio_tela-inicio_module_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ./pages/tela-inicio/tela-inicio.module */ 7883)).then(m => m.TelaInicioPageModule)
     },
     {
         path: 'configuracoes',
@@ -74,27 +74,61 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "AppComponent": () => (/* binding */ AppComponent)
 /* harmony export */ });
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! tslib */ 4929);
-/* harmony import */ var _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./app.component.html?ngResource */ 3383);
-/* harmony import */ var _app_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./app.component.scss?ngResource */ 9259);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 2560);
+/* harmony import */ var C_Users_Eduardo_Documents_GitHub_Projeto_map_cadeuai_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 1670);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! tslib */ 4929);
+/* harmony import */ var _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./app.component.html?ngResource */ 3383);
+/* harmony import */ var _app_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./app.component.scss?ngResource */ 9259);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 2560);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ionic/angular */ 3819);
+/* harmony import */ var _capacitor_local_notifications__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @capacitor/local-notifications */ 5568);
+
+
+
 
 
 
 
 let AppComponent = class AppComponent {
-    constructor() {
-    }
-};
-AppComponent.ctorParameters = () => [];
-AppComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_2__.__decorate)([
-    (0,_angular_core__WEBPACK_IMPORTED_MODULE_3__.Component)({
-        selector: 'app-root',
-        template: _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_0__,
-        styles: [_app_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_1__]
-    })
-], AppComponent);
+  constructor(platform) {
+    this.platform = platform;
+    this.initializeApp();
+  }
 
+  initializeApp() {
+    var _this = this;
+
+    return (0,C_Users_Eduardo_Documents_GitHub_Projeto_map_cadeuai_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      _this.platform.ready().then(() => {
+        // Enviar notificação local imediatamente após iniciar o aplicativo
+        _capacitor_local_notifications__WEBPACK_IMPORTED_MODULE_3__.LocalNotifications.schedule({
+          notifications: [{
+            title: 'Promoção em Americanas (SerraSul Shopping)',
+            body: 'God of War Ragnarok por R$200!!',
+            id: 1,
+            schedule: {
+              at: new Date(Date.now() + 1000)
+            },
+            sound: null,
+            attachments: null,
+            actionTypeId: '',
+            extra: null
+          }]
+        });
+      });
+    })();
+  }
+
+};
+
+AppComponent.ctorParameters = () => [{
+  type: _ionic_angular__WEBPACK_IMPORTED_MODULE_4__.Platform
+}];
+
+AppComponent = (0,tslib__WEBPACK_IMPORTED_MODULE_5__.__decorate)([(0,_angular_core__WEBPACK_IMPORTED_MODULE_6__.Component)({
+  selector: 'app-root',
+  template: _app_component_html_ngResource__WEBPACK_IMPORTED_MODULE_1__,
+  styles: [_app_component_scss_ngResource__WEBPACK_IMPORTED_MODULE_2__]
+})], AppComponent);
 
 
 /***/ }),

@@ -96,21 +96,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   "HomePage": () => (/* binding */ HomePage)
 /* harmony export */ });
 /* harmony import */ var C_Users_Eduardo_Documents_GitHub_Projeto_map_cadeuai_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 1670);
-/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! tslib */ 4929);
+/* harmony import */ var tslib__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! tslib */ 4929);
 /* harmony import */ var _home_page_html_ngResource__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./home.page.html?ngResource */ 3853);
 /* harmony import */ var _home_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./home.page.scss?ngResource */ 1020);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 2560);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 2560);
 /* harmony import */ var _capacitor_community_barcode_scanner__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @capacitor-community/barcode-scanner */ 8353);
 /* harmony import */ var _services_database_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../services/database.service */ 4382);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/router */ 124);
-/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @ionic/angular */ 3819);
-/* harmony import */ var _capacitor_local_notifications__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @capacitor/local-notifications */ 5568);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/router */ 124);
+/* harmony import */ var _ionic_angular__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ionic/angular */ 3819);
 
 
 
 
  // import { BarcodeScanner } from '@awesome-cordova-plugins/barcode-scanner/ngx';
-
 
 
 
@@ -124,6 +122,9 @@ let HomePage = class HomePage {
     this.router = router;
     this.modalController = modalController;
     this.content_visibility = '';
+    this.camera_visibility = 'hidden';
+    this.camera_scan = false;
+    this.check = false;
     this.list_is_open = false;
     this.listamapas = this.database.arraymapas;
     this.image_path = ''; // armazena local do arquivo da imagem
@@ -134,7 +135,6 @@ let HomePage = class HomePage {
         maxRatio: 3.5
       }
     };
-    this.notificacao();
   }
 
   ngOnInit() {
@@ -142,12 +142,15 @@ let HomePage = class HomePage {
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.png`;
   }
 
-  routeSelect(loja) {
+  routeSelect(loja, modal) {
     // coleta o id da pagina e monstra a imagem da rota até o setor
     var id = String(this.route.snapshot.paramMap.get('id'));
     this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.png`;
     this.list_is_open = false;
-    this.modalController.dismiss();
+
+    if (modal) {
+      this.modalController.dismiss();
+    }
   }
 
   checar_lista() {
@@ -193,27 +196,39 @@ let HomePage = class HomePage {
 
     return (0,C_Users_Eduardo_Documents_GitHub_Projeto_map_cadeuai_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
+        // verifica se a camera esta com permição
         const permission = yield _this.checkPermission();
 
         if (!permission) {
           return;
         }
 
+        _this.camera_scan = true;
+        _this.check = false; // remove o fundo dos elementos html
+
         yield _capacitor_community_barcode_scanner__WEBPACK_IMPORTED_MODULE_3__.BarcodeScanner.hideBackground();
-        document.querySelector('body').classList.add('scanner-active');
         _this.content_visibility = 'hidden';
+        _this.camera_visibility = '';
+        document.querySelector('body').classList.add('scanner-active'); // le o qr code e guarda o valor 
+
         const result = yield _capacitor_community_barcode_scanner__WEBPACK_IMPORTED_MODULE_3__.BarcodeScanner.startScan();
-        console.log(result);
+        _this.check = true;
+        console.log(result); // mostra o fundo dos elementos html
+
         _capacitor_community_barcode_scanner__WEBPACK_IMPORTED_MODULE_3__.BarcodeScanner.showBackground();
         document.querySelector('body').classList.remove('scanner-active');
         _this.content_visibility = '';
+        _this.camera_visibility = 'hidden'; // apos a ler o qr code ele nevega o usuario para a pagina
 
         if (result?.hasContent) {
+          _this.check = true;
+
           _this.router.navigate([result.content]);
 
           console.log(result.content);
         }
       } catch (e) {
+        // mostra o erro
         console.log(e);
 
         _this.stopScan();
@@ -226,29 +241,13 @@ let HomePage = class HomePage {
     _capacitor_community_barcode_scanner__WEBPACK_IMPORTED_MODULE_3__.BarcodeScanner.stopScan();
     document.querySelector('body').classList.remove('scanner-active');
     this.content_visibility = '';
+    this.camera_visibility = 'hidden';
+    this.camera_scan = false;
+    this.check = false;
   }
 
   ngOnDestroy() {
     this.stopScan();
-  }
-
-  notificacao() {
-    return (0,C_Users_Eduardo_Documents_GitHub_Projeto_map_cadeuai_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
-      yield _capacitor_local_notifications__WEBPACK_IMPORTED_MODULE_5__.LocalNotifications.schedule({
-        notifications: [{
-          title: 'Título da notificação',
-          body: 'Corpo da notificação',
-          id: 1,
-          schedule: {
-            at: new Date(Date.now() + 1000 * 5)
-          },
-          sound: null,
-          attachments: null,
-          actionTypeId: '',
-          extra: null
-        }]
-      });
-    })();
   }
 
 };
@@ -256,14 +255,14 @@ let HomePage = class HomePage {
 HomePage.ctorParameters = () => [{
   type: _services_database_service__WEBPACK_IMPORTED_MODULE_4__.DatabaseService
 }, {
-  type: _angular_router__WEBPACK_IMPORTED_MODULE_6__.ActivatedRoute
+  type: _angular_router__WEBPACK_IMPORTED_MODULE_5__.ActivatedRoute
 }, {
-  type: _angular_router__WEBPACK_IMPORTED_MODULE_6__.Router
+  type: _angular_router__WEBPACK_IMPORTED_MODULE_5__.Router
 }, {
-  type: _ionic_angular__WEBPACK_IMPORTED_MODULE_7__.ModalController
+  type: _ionic_angular__WEBPACK_IMPORTED_MODULE_6__.ModalController
 }];
 
-HomePage = (0,tslib__WEBPACK_IMPORTED_MODULE_8__.__decorate)([(0,_angular_core__WEBPACK_IMPORTED_MODULE_9__.Component)({
+HomePage = (0,tslib__WEBPACK_IMPORTED_MODULE_7__.__decorate)([(0,_angular_core__WEBPACK_IMPORTED_MODULE_8__.Component)({
   selector: 'app-home',
   template: _home_page_html_ngResource__WEBPACK_IMPORTED_MODULE_1__,
   styles: [_home_page_scss_ngResource__WEBPACK_IMPORTED_MODULE_2__]
@@ -350,59 +349,6 @@ DatabaseService = (0,tslib__WEBPACK_IMPORTED_MODULE_0__.__decorate)([
         providedIn: 'root'
     })
 ], DatabaseService);
-
-
-
-/***/ }),
-
-/***/ 6398:
-/*!*****************************************************************************!*\
-  !*** ./node_modules/@capacitor/local-notifications/dist/esm/definitions.js ***!
-  \*****************************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "Weekday": () => (/* binding */ Weekday)
-/* harmony export */ });
-/// <reference types="@capacitor/cli" />
-
-/**
- * Day of the week. Used for scheduling notifications on a particular weekday.
- */
-var Weekday;
-
-(function (Weekday) {
-  Weekday[Weekday["Sunday"] = 1] = "Sunday";
-  Weekday[Weekday["Monday"] = 2] = "Monday";
-  Weekday[Weekday["Tuesday"] = 3] = "Tuesday";
-  Weekday[Weekday["Wednesday"] = 4] = "Wednesday";
-  Weekday[Weekday["Thursday"] = 5] = "Thursday";
-  Weekday[Weekday["Friday"] = 6] = "Friday";
-  Weekday[Weekday["Saturday"] = 7] = "Saturday";
-})(Weekday || (Weekday = {}));
-
-/***/ }),
-
-/***/ 5568:
-/*!***********************************************************************!*\
-  !*** ./node_modules/@capacitor/local-notifications/dist/esm/index.js ***!
-  \***********************************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   "LocalNotifications": () => (/* binding */ LocalNotifications),
-/* harmony export */   "Weekday": () => (/* reexport safe */ _definitions__WEBPACK_IMPORTED_MODULE_1__.Weekday)
-/* harmony export */ });
-/* harmony import */ var _capacitor_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @capacitor/core */ 5099);
-/* harmony import */ var _definitions__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./definitions */ 6398);
-
-const LocalNotifications = (0,_capacitor_core__WEBPACK_IMPORTED_MODULE_0__.registerPlugin)('LocalNotifications', {
-  web: () => __webpack_require__.e(/*! import() */ "node_modules_capacitor_local-notifications_dist_esm_web_js").then(__webpack_require__.bind(__webpack_require__, /*! ./web */ 7671)).then(m => new m.LocalNotificationsWeb())
-});
 
 
 
@@ -3411,7 +3357,7 @@ module.exports = function encodeUtf8(input) {
 /***/ ((module) => {
 
 "use strict";
-module.exports = "@charset \"UTF-8\";\n.Aba-menu {\n  border-radius: 1em;\n  box-shadow: 3px 3px 3px 3px #4f5752;\n}\n.menu {\n  padding-top: 2rem;\n  height: 100%;\n  background: #1e3140;\n}\n.menu_buttons {\n  --background:#0b1d2b;\n  padding: 0.3em;\n  margin: 0.2em;\n  border-radius: 1.3em;\n}\n.menu_buttons_icon {\n  color: #ff8e80;\n}\n.menu_buttons_label {\n  font-size: 1.2em;\n  color: #fff;\n}\n.header {\n  --background: #1e3140;\n}\n.header_menu_button {\n  --color: #fff;\n}\n.content {\n  overflow: hidden;\n  --background: #fff;\n}\n.content_searchbar {\n  --border-radius: 0.5rem;\n  --background: #0b1d2b;\n  --color: #fff;\n  position: relative;\n  z-index: 2; /* defina um z-index maior do que a classe .img_map */\n}\n.img_map {\n  position: absolute;\n  top: 50px; /* ajuste a altura para que não cubra a barra de pesquisa */\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 1; /* defina um z-index menor do que a classe .content_searchbar */\n}\n.img_map img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  position: relative;\n  z-index: -1;\n}\n.lista_loja_buttons {\n  display: flex;\n  flex-direction: column;\n  --background: #122736;\n  --color: #fff;\n}\n.footer_toolbar {\n  --background: #1e3140 ;\n}\n.footer_div {\n  display: flex;\n  justify-content: space-between;\n  padding-left: 1rem;\n  padding-right: 1rem;\n}\n.footer_buttons {\n  --color: #fff;\n}\n.footer_buttons_icon {\n  height: 2rem;\n  width: 2rem;\n}\n.footer_button_scan {\n  --color: #fff;\n}\n.footer_button_scan_icon {\n  height: 4rem;\n  width: 4rem;\n}\n.modal-news {\n  --background: #122736;\n}\n.modal-news-card {\n  --background: #fff;\n  --color: black;\n  font-family: Sans-serif;\n  font-weight: 700;\n  font-size: 26px;\n  line-height: 31px;\n}\n.content-card-title {\n  --color: #c91d2b;\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImhvbWUucGFnZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLGdCQUFnQjtBQUNoQjtFQUNJLGtCQUFBO0VBQ0EsbUNBQUE7QUFDSjtBQUdFO0VBQ0UsaUJBQUE7RUFDQSxZQUFBO0VBQ0EsbUJBQUE7QUFBSjtBQUdFO0VBQ0Usb0JBQUE7RUFDQSxjQUFBO0VBQ0EsYUFBQTtFQUNBLG9CQUFBO0FBQUo7QUFFRTtFQUNFLGNBQUE7QUFDSjtBQUVFO0VBQ0UsZ0JBQUE7RUFDQSxXQUFBO0FBQ0o7QUFJRTtFQUNFLHFCQUFBO0FBREo7QUFHRTtFQUNFLGFBQUE7QUFBSjtBQUtFO0VBQ0UsZ0JBQUE7RUFDQSxrQkFBQTtBQUZKO0FBS0U7RUFDRSx1QkFBQTtFQUNBLHFCQUFBO0VBQ0EsYUFBQTtFQUNBLGtCQUFBO0VBQ0EsVUFBQSxFQUFBLHFEQUFBO0FBRko7QUFLRTtFQUNFLGtCQUFBO0VBQ0EsU0FBQSxFQUFBLDJEQUFBO0VBQ0EsU0FBQTtFQUNBLE9BQUE7RUFDQSxRQUFBO0VBQ0EsVUFBQSxFQUFBLCtEQUFBO0FBRko7QUFLRTtFQUNFLFdBQUE7RUFDQSxZQUFBO0VBQ0EsaUJBQUE7RUFDQSxrQkFBQTtFQUNBLFdBQUE7QUFGSjtBQU1FO0VBQ0UsYUFBQTtFQUNBLHNCQUFBO0VBRUEscUJBQUE7RUFDQSxhQUFBO0FBSko7QUFRRTtFQUNFLHNCQUFBO0FBTEo7QUFRRTtFQUNFLGFBQUE7RUFDQSw4QkFBQTtFQUNBLGtCQUFBO0VBQ0EsbUJBQUE7QUFMSjtBQVFFO0VBQ0UsYUFBQTtBQUxKO0FBUUU7RUFDRSxZQUFBO0VBQ0EsV0FBQTtBQUxKO0FBUUU7RUFDRSxhQUFBO0FBTEo7QUFRRTtFQUNFLFlBQUE7RUFDQSxXQUFBO0FBTEo7QUFRQTtFQUNFLHFCQUFBO0FBTEY7QUFRQTtFQUNFLGtCQUFBO0VBQ0EsY0FBQTtFQUVBLHVCQUFBO0VBQ0EsZ0JBQUE7RUFDQSxlQUFBO0VBQ0EsaUJBQUE7QUFORjtBQVNBO0VBQ0UsZ0JBQUE7QUFORiIsImZpbGUiOiJob21lLnBhZ2Uuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi8vIC0tLS0tLS0tLS0tLS0tLS0tLSBtZW51IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuLkFiYS1tZW51e1xyXG4gICAgYm9yZGVyLXJhZGl1czoxZW0gO1xyXG4gICAgYm94LXNoYWRvdzogM3B4IDNweCAzcHggM3B4ICM0ZjU3NTI7XHJcbiAgXHJcbiAgfVxyXG4gIFxyXG4gIC5tZW51IHtcclxuICAgIHBhZGRpbmctdG9wOiAycmVtO1xyXG4gICAgaGVpZ2h0OiAxMDAlO1xyXG4gICAgYmFja2dyb3VuZDogIzFlMzE0MDtcclxuICAgIFxyXG4gIH1cclxuICAubWVudV9idXR0b25ze1xyXG4gICAgLS1iYWNrZ3JvdW5kOiMwYjFkMmI7XHJcbiAgICBwYWRkaW5nOiAwLjNlbTtcclxuICAgIG1hcmdpbjogMC4yZW0gO1xyXG4gICAgYm9yZGVyLXJhZGl1czogMS4zZW07XHJcbiAgfVxyXG4gIC5tZW51X2J1dHRvbnNfaWNvbntcclxuICAgIGNvbG9yOiAjZmY4ZTgwO1xyXG4gIH1cclxuICBcclxuICAubWVudV9idXR0b25zX2xhYmVse1xyXG4gICAgZm9udC1zaXplOiAxLjJlbTtcclxuICAgIGNvbG9yOiAjZmZmO1xyXG4gIH1cclxuICBcclxuICBcclxuICAvLyAtLS0tLS0tLS0tLS0tLS0tLS0gaGVhZGVyIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuICAuaGVhZGVye1xyXG4gICAgLS1iYWNrZ3JvdW5kOiAjMWUzMTQwO1xyXG4gIH1cclxuICAuaGVhZGVyX21lbnVfYnV0dG9uIHtcclxuICAgIC0tY29sb3I6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIFxyXG4gIC8vIC0tLS0tLS0tLS0tLS0tLS0tLSBjb250ZW50IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuICAuY29udGVudHtcclxuICAgIG92ZXJmbG93OiBoaWRkZW47XHJcbiAgICAtLWJhY2tncm91bmQ6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIC5jb250ZW50X3NlYXJjaGJhcntcclxuICAgIC0tYm9yZGVyLXJhZGl1czogMC41cmVtO1xyXG4gICAgLS1iYWNrZ3JvdW5kOiAjMGIxZDJiO1xyXG4gICAgLS1jb2xvcjogI2ZmZjtcclxuICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcclxuICAgIHotaW5kZXg6IDI7IC8qIGRlZmluYSB1bSB6LWluZGV4IG1haW9yIGRvIHF1ZSBhIGNsYXNzZSAuaW1nX21hcCAqL1xyXG4gIH1cclxuICBcclxuICAuaW1nX21hcHtcclxuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcclxuICAgIHRvcDogNTBweDsgLyogYWp1c3RlIGEgYWx0dXJhIHBhcmEgcXVlIG7Do28gY3VicmEgYSBiYXJyYSBkZSBwZXNxdWlzYSAqL1xyXG4gICAgYm90dG9tOiAwO1xyXG4gICAgbGVmdDogMDtcclxuICAgIHJpZ2h0OiAwO1xyXG4gICAgei1pbmRleDogMTsgLyogZGVmaW5hIHVtIHotaW5kZXggbWVub3IgZG8gcXVlIGEgY2xhc3NlIC5jb250ZW50X3NlYXJjaGJhciAqL1xyXG4gIH1cclxuICBcclxuICAuaW1nX21hcCBpbWcge1xyXG4gICAgd2lkdGg6IDEwMCU7XHJcbiAgICBoZWlnaHQ6IDEwMCU7XHJcbiAgICBvYmplY3QtZml0OiBjb3ZlcjtcclxuICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcclxuICAgIHotaW5kZXg6IC0xO1xyXG4gIH1cclxuICBcclxuXHJcbiAgLmxpc3RhX2xvamFfYnV0dG9uc3tcclxuICAgIGRpc3BsYXk6IGZsZXg7XHJcbiAgICBmbGV4LWRpcmVjdGlvbjogY29sdW1uO1xyXG4gICAgXHJcbiAgICAtLWJhY2tncm91bmQ6ICMxMjI3MzY7XHJcbiAgICAtLWNvbG9yOiAjZmZmO1xyXG4gIH1cclxuICBcclxuICAvLyAtLS0tLS0tLS0tLS0tLS0tLS0gZm9vdGVyIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuICAuZm9vdGVyX3Rvb2xiYXJ7XHJcbiAgICAtLWJhY2tncm91bmQ6ICMxZTMxNDBcclxuICB9XHJcbiAgXHJcbiAgLmZvb3Rlcl9kaXYge1xyXG4gICAgZGlzcGxheTogZmxleDsgXHJcbiAgICBqdXN0aWZ5LWNvbnRlbnQ6IHNwYWNlLWJldHdlZW47XHJcbiAgICBwYWRkaW5nLWxlZnQ6IDFyZW07XHJcbiAgICBwYWRkaW5nLXJpZ2h0OiAxcmVtO1xyXG4gIH1cclxuICBcclxuICAuZm9vdGVyX2J1dHRvbnN7XHJcbiAgICAtLWNvbG9yOiAjZmZmO1xyXG4gIH1cclxuICBcclxuICAuZm9vdGVyX2J1dHRvbnNfaWNvbntcclxuICAgIGhlaWdodDogMnJlbTtcclxuICAgIHdpZHRoOiAycmVtO1xyXG4gIH1cclxuICBcclxuICAuZm9vdGVyX2J1dHRvbl9zY2Fue1xyXG4gICAgLS1jb2xvcjogI2ZmZjtcclxuICB9XHJcbiAgXHJcbiAgLmZvb3Rlcl9idXR0b25fc2Nhbl9pY29uIHtcclxuICAgIGhlaWdodDogNHJlbTtcclxuICAgIHdpZHRoOiA0cmVtO1xyXG4gIH1cclxuXHJcbi5tb2RhbC1uZXdze1xyXG4gIC0tYmFja2dyb3VuZDogIzEyMjczNjtcclxufVxyXG5cclxuLm1vZGFsLW5ld3MtY2FyZHtcclxuICAtLWJhY2tncm91bmQ6ICNmZmY7XHJcbiAgLS1jb2xvcjogYmxhY2s7XHJcblxyXG4gIGZvbnQtZmFtaWx5OiBTYW5zLXNlcmlmO1xyXG4gIGZvbnQtd2VpZ2h0OiA3MDA7XHJcbiAgZm9udC1zaXplOiAyNnB4O1xyXG4gIGxpbmUtaGVpZ2h0OiAzMXB4O1xyXG59XHJcblxyXG4uY29udGVudC1jYXJkLXRpdGxle1xyXG4gIC0tY29sb3I6ICNjOTFkMmI7XHJcbn0iXX0= */";
+module.exports = "@charset \"UTF-8\";\n.Aba-menu {\n  border-radius: 1em;\n  box-shadow: 3px 3px 3px 3px #4f5752;\n}\n.menu {\n  padding-top: 2rem;\n  height: 100%;\n  background: #1e3140;\n}\n.menu_buttons {\n  --background:#0b1d2b;\n  padding: 0.3em;\n  margin: 0.2em;\n  border-radius: 1.3em;\n}\n.menu_buttons_icon {\n  color: #ff8e80;\n}\n.menu_buttons_label {\n  font-size: 1.2em;\n  color: #fff;\n}\n.header {\n  --background: #1e3140;\n}\n.header_menu_button {\n  --color: #fff;\n}\n.content {\n  overflow: hidden;\n  --background: #fff;\n}\n.content_searchbar {\n  --border-radius: 0.5rem;\n  --background: #0b1d2b;\n  --color: #fff;\n  position: relative;\n  z-index: 2; /* defina um z-index maior do que a classe .img_map */\n}\n.img_map {\n  position: absolute;\n  top: 0px; /* ajuste a altura para que não cubra a barra de pesquisa */\n  bottom: 0;\n  left: 0;\n  right: 0;\n  z-index: 1; /* defina um z-index menor do que a classe .content_searchbar */\n}\n.img_map img {\n  width: 100%;\n  height: 100%;\n  object-fit: cover;\n  position: relative;\n  z-index: -1;\n}\n.lista_loja_buttons {\n  display: flex;\n  flex-direction: column;\n  --background: #122736;\n  --color: #fff;\n}\n.footer_toolbar {\n  --background: #1e3140 ;\n}\n.footer_div {\n  display: flex;\n  justify-content: space-between;\n  padding-left: 1rem;\n  padding-right: 1rem;\n}\n.footer_buttons {\n  --color: #fff;\n}\n.footer_buttons_icon {\n  height: 2rem;\n  width: 2rem;\n}\n.footer_button_scan {\n  --color: #fff;\n}\n.footer_button_scan_icon {\n  height: 4rem;\n  width: 4rem;\n}\n.modal-news {\n  --background: #122736;\n}\n.modal-news-card {\n  --background: #fff;\n  --color: black;\n  font-family: Sans-serif;\n  font-weight: 700;\n  font-size: 26px;\n  line-height: 31px;\n}\n.content-card-title {\n  --color: #c91d2b;\n}\n.footer_div_camera {\n  display: flex;\n  justify-content: space-between;\n  padding-left: 1rem;\n  padding-right: 1rem;\n}\n.footer_toolbar_camera {\n  --background: black;\n}\n.button_camera_null {\n  --color:black;\n  --background: black;\n  height: 4rem;\n  width: 4rem;\n}\n.footer_buttons_icon_null {\n  height: 2rem;\n  width: 2rem;\n}\n.footer_button_scan_icon_camera {\n  height: 4rem;\n  width: 4rem;\n}\n.camera_label {\n  color: #fff;\n  display: flex;\n  justify-content: center;\n  font-family: Sans-serif;\n  font-weight: 100;\n  font-size: 1rem;\n}\n#img_check_true {\n  transform: scale(2.5);\n}\n/*# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VzIjpbImhvbWUucGFnZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBLGdCQUFnQjtBQUNoQjtFQUNJLGtCQUFBO0VBQ0EsbUNBQUE7QUFDSjtBQUdFO0VBQ0UsaUJBQUE7RUFDQSxZQUFBO0VBQ0EsbUJBQUE7QUFBSjtBQUdFO0VBQ0Usb0JBQUE7RUFDQSxjQUFBO0VBQ0EsYUFBQTtFQUNBLG9CQUFBO0FBQUo7QUFFRTtFQUNFLGNBQUE7QUFDSjtBQUVFO0VBQ0UsZ0JBQUE7RUFDQSxXQUFBO0FBQ0o7QUFJRTtFQUNFLHFCQUFBO0FBREo7QUFHRTtFQUNFLGFBQUE7QUFBSjtBQUtFO0VBQ0UsZ0JBQUE7RUFDQSxrQkFBQTtBQUZKO0FBS0U7RUFDRSx1QkFBQTtFQUNBLHFCQUFBO0VBQ0EsYUFBQTtFQUNBLGtCQUFBO0VBQ0EsVUFBQSxFQUFBLHFEQUFBO0FBRko7QUFLRTtFQUNFLGtCQUFBO0VBQ0EsUUFBQSxFQUFBLDJEQUFBO0VBQ0EsU0FBQTtFQUNBLE9BQUE7RUFDQSxRQUFBO0VBQ0EsVUFBQSxFQUFBLCtEQUFBO0FBRko7QUFLRTtFQUNFLFdBQUE7RUFDQSxZQUFBO0VBQ0EsaUJBQUE7RUFDQSxrQkFBQTtFQUNBLFdBQUE7QUFGSjtBQU1FO0VBQ0UsYUFBQTtFQUNBLHNCQUFBO0VBRUEscUJBQUE7RUFDQSxhQUFBO0FBSko7QUFRRTtFQUNFLHNCQUFBO0FBTEo7QUFRRTtFQUNFLGFBQUE7RUFDQSw4QkFBQTtFQUNBLGtCQUFBO0VBQ0EsbUJBQUE7QUFMSjtBQVFFO0VBQ0UsYUFBQTtBQUxKO0FBUUU7RUFDRSxZQUFBO0VBQ0EsV0FBQTtBQUxKO0FBUUU7RUFDRSxhQUFBO0FBTEo7QUFRRTtFQUNFLFlBQUE7RUFDQSxXQUFBO0FBTEo7QUFRQTtFQUNFLHFCQUFBO0FBTEY7QUFRQTtFQUNFLGtCQUFBO0VBQ0EsY0FBQTtFQUVBLHVCQUFBO0VBQ0EsZ0JBQUE7RUFDQSxlQUFBO0VBQ0EsaUJBQUE7QUFORjtBQVNBO0VBQ0UsZ0JBQUE7QUFORjtBQVVBO0VBQ0UsYUFBQTtFQUNBLDhCQUFBO0VBQ0Esa0JBQUE7RUFDQSxtQkFBQTtBQVBGO0FBU0E7RUFDRSxtQkFBQTtBQU5GO0FBUUE7RUFDRSxhQUFBO0VBQ0EsbUJBQUE7RUFDQSxZQUFBO0VBQ0EsV0FBQTtBQUxGO0FBUUE7RUFDRSxZQUFBO0VBQ0EsV0FBQTtBQUxGO0FBT0E7RUFDRSxZQUFBO0VBQ0EsV0FBQTtBQUpGO0FBTUE7RUFDRSxXQUFBO0VBQ0EsYUFBQTtFQUNBLHVCQUFBO0VBRUEsdUJBQUE7RUFDQSxnQkFBQTtFQUNBLGVBQUE7QUFKRjtBQU9BO0VBQ0UscUJBQUE7QUFKRiIsImZpbGUiOiJob21lLnBhZ2Uuc2NzcyIsInNvdXJjZXNDb250ZW50IjpbIi8vIC0tLS0tLS0tLS0tLS0tLS0tLSBtZW51IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuLkFiYS1tZW51e1xyXG4gICAgYm9yZGVyLXJhZGl1czoxZW0gO1xyXG4gICAgYm94LXNoYWRvdzogM3B4IDNweCAzcHggM3B4ICM0ZjU3NTI7XHJcbiAgXHJcbiAgfVxyXG4gIFxyXG4gIC5tZW51IHtcclxuICAgIHBhZGRpbmctdG9wOiAycmVtO1xyXG4gICAgaGVpZ2h0OiAxMDAlO1xyXG4gICAgYmFja2dyb3VuZDogIzFlMzE0MDtcclxuICAgIFxyXG4gIH1cclxuICAubWVudV9idXR0b25ze1xyXG4gICAgLS1iYWNrZ3JvdW5kOiMwYjFkMmI7XHJcbiAgICBwYWRkaW5nOiAwLjNlbTtcclxuICAgIG1hcmdpbjogMC4yZW0gO1xyXG4gICAgYm9yZGVyLXJhZGl1czogMS4zZW07XHJcbiAgfVxyXG4gIC5tZW51X2J1dHRvbnNfaWNvbntcclxuICAgIGNvbG9yOiAjZmY4ZTgwO1xyXG4gIH1cclxuICBcclxuICAubWVudV9idXR0b25zX2xhYmVse1xyXG4gICAgZm9udC1zaXplOiAxLjJlbTtcclxuICAgIGNvbG9yOiAjZmZmO1xyXG4gIH1cclxuICBcclxuICBcclxuICAvLyAtLS0tLS0tLS0tLS0tLS0tLS0gaGVhZGVyIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuICAuaGVhZGVye1xyXG4gICAgLS1iYWNrZ3JvdW5kOiAjMWUzMTQwO1xyXG4gIH1cclxuICAuaGVhZGVyX21lbnVfYnV0dG9uIHtcclxuICAgIC0tY29sb3I6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIFxyXG4gIC8vIC0tLS0tLS0tLS0tLS0tLS0tLSBjb250ZW50IC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS1cclxuICAuY29udGVudHtcclxuICAgIG92ZXJmbG93OiBoaWRkZW47XHJcbiAgICAtLWJhY2tncm91bmQ6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIC5jb250ZW50X3NlYXJjaGJhcntcclxuICAgIC0tYm9yZGVyLXJhZGl1czogMC41cmVtO1xyXG4gICAgLS1iYWNrZ3JvdW5kOiAjMGIxZDJiO1xyXG4gICAgLS1jb2xvcjogI2ZmZjtcclxuICAgIHBvc2l0aW9uOiByZWxhdGl2ZTtcclxuICAgIHotaW5kZXg6IDI7IC8qIGRlZmluYSB1bSB6LWluZGV4IG1haW9yIGRvIHF1ZSBhIGNsYXNzZSAuaW1nX21hcCAqL1xyXG4gIH1cclxuICBcclxuICAuaW1nX21hcHtcclxuICAgIHBvc2l0aW9uOiBhYnNvbHV0ZTtcclxuICAgIHRvcDogMHB4OyAvKiBhanVzdGUgYSBhbHR1cmEgcGFyYSBxdWUgbsOjbyBjdWJyYSBhIGJhcnJhIGRlIHBlc3F1aXNhICovXHJcbiAgICBib3R0b206IDA7XHJcbiAgICBsZWZ0OiAwO1xyXG4gICAgcmlnaHQ6IDA7XHJcbiAgICB6LWluZGV4OiAxOyAvKiBkZWZpbmEgdW0gei1pbmRleCBtZW5vciBkbyBxdWUgYSBjbGFzc2UgLmNvbnRlbnRfc2VhcmNoYmFyICovXHJcbiAgfVxyXG4gIFxyXG4gIC5pbWdfbWFwIGltZyB7XHJcbiAgICB3aWR0aDogMTAwJTtcclxuICAgIGhlaWdodDogMTAwJTtcclxuICAgIG9iamVjdC1maXQ6IGNvdmVyO1xyXG4gICAgcG9zaXRpb246IHJlbGF0aXZlO1xyXG4gICAgei1pbmRleDogLTE7XHJcbiAgfVxyXG4gIFxyXG5cclxuICAubGlzdGFfbG9qYV9idXR0b25ze1xyXG4gICAgZGlzcGxheTogZmxleDtcclxuICAgIGZsZXgtZGlyZWN0aW9uOiBjb2x1bW47XHJcbiAgICBcclxuICAgIC0tYmFja2dyb3VuZDogIzEyMjczNjtcclxuICAgIC0tY29sb3I6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIC8vIC0tLS0tLS0tLS0tLS0tLS0tLSBmb290ZXIgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLVxyXG4gIC5mb290ZXJfdG9vbGJhcntcclxuICAgIC0tYmFja2dyb3VuZDogIzFlMzE0MFxyXG4gIH1cclxuICBcclxuICAuZm9vdGVyX2RpdiB7XHJcbiAgICBkaXNwbGF5OiBmbGV4OyBcclxuICAgIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcclxuICAgIHBhZGRpbmctbGVmdDogMXJlbTtcclxuICAgIHBhZGRpbmctcmlnaHQ6IDFyZW07XHJcbiAgfVxyXG4gIFxyXG4gIC5mb290ZXJfYnV0dG9uc3tcclxuICAgIC0tY29sb3I6ICNmZmY7XHJcbiAgfVxyXG4gIFxyXG4gIC5mb290ZXJfYnV0dG9uc19pY29ue1xyXG4gICAgaGVpZ2h0OiAycmVtO1xyXG4gICAgd2lkdGg6IDJyZW07XHJcbiAgfVxyXG4gIFxyXG4gIC5mb290ZXJfYnV0dG9uX3NjYW57XHJcbiAgICAtLWNvbG9yOiAjZmZmO1xyXG4gIH1cclxuICBcclxuICAuZm9vdGVyX2J1dHRvbl9zY2FuX2ljb24ge1xyXG4gICAgaGVpZ2h0OiA0cmVtO1xyXG4gICAgd2lkdGg6IDRyZW07XHJcbiAgfVxyXG5cclxuLm1vZGFsLW5ld3N7XHJcbiAgLS1iYWNrZ3JvdW5kOiAjMTIyNzM2O1xyXG59XHJcblxyXG4ubW9kYWwtbmV3cy1jYXJke1xyXG4gIC0tYmFja2dyb3VuZDogI2ZmZjtcclxuICAtLWNvbG9yOiBibGFjaztcclxuXHJcbiAgZm9udC1mYW1pbHk6IFNhbnMtc2VyaWY7XHJcbiAgZm9udC13ZWlnaHQ6IDcwMDtcclxuICBmb250LXNpemU6IDI2cHg7XHJcbiAgbGluZS1oZWlnaHQ6IDMxcHg7XHJcbn1cclxuXHJcbi5jb250ZW50LWNhcmQtdGl0bGV7XHJcbiAgLS1jb2xvcjogI2M5MWQyYjtcclxufVxyXG5cclxuLy8gY2FtZXJhIHNjYW5cclxuLmZvb3Rlcl9kaXZfY2FtZXJhe1xyXG4gIGRpc3BsYXk6IGZsZXg7IFxyXG4gIGp1c3RpZnktY29udGVudDogc3BhY2UtYmV0d2VlbjtcclxuICBwYWRkaW5nLWxlZnQ6IDFyZW07XHJcbiAgcGFkZGluZy1yaWdodDogMXJlbTtcclxufVxyXG4uZm9vdGVyX3Rvb2xiYXJfY2FtZXJhe1xyXG4gIC0tYmFja2dyb3VuZDogYmxhY2s7XHJcbn1cclxuLmJ1dHRvbl9jYW1lcmFfbnVsbHtcclxuICAtLWNvbG9yOmJsYWNrO1xyXG4gIC0tYmFja2dyb3VuZDogYmxhY2s7XHJcbiAgaGVpZ2h0OiA0cmVtO1xyXG4gIHdpZHRoOiA0cmVtO1xyXG59XHJcblxyXG4uZm9vdGVyX2J1dHRvbnNfaWNvbl9udWxse1xyXG4gIGhlaWdodDogMnJlbTtcclxuICB3aWR0aDogMnJlbTtcclxufVxyXG4uZm9vdGVyX2J1dHRvbl9zY2FuX2ljb25fY2FtZXJhIHtcclxuICBoZWlnaHQ6IDRyZW07XHJcbiAgd2lkdGg6IDRyZW07XHJcbn1cclxuLmNhbWVyYV9sYWJlbHtcclxuICBjb2xvcjogI2ZmZjtcclxuICBkaXNwbGF5OiBmbGV4O1xyXG4gIGp1c3RpZnktY29udGVudDogY2VudGVyO1xyXG5cclxuICBmb250LWZhbWlseTogU2Fucy1zZXJpZjtcclxuICBmb250LXdlaWdodDogMTAwO1xyXG4gIGZvbnQtc2l6ZTogMXJlbTtcclxufVxyXG5cclxuI2ltZ19jaGVja190cnVle1xyXG4gIHRyYW5zZm9ybTogc2NhbGUoMi41KTtcclxufVxyXG4iXX0= */";
 
 /***/ }),
 
@@ -3422,7 +3368,7 @@ module.exports = "@charset \"UTF-8\";\n.Aba-menu {\n  border-radius: 1em;\n  box
 /***/ ((module) => {
 
 "use strict";
-module.exports = "\n<!-- menu do app  -->\n<ion-menu contentId=\"my-content\" class=\"Aba-menu\" mode=\"ios\">\n  <div class=\"menu\">\n\n    <ion-item lines=\"none\" routerLink=\"/configuracoes\" class=\"menu_buttons\">\n      <ion-icon name=\"settings\"  slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\n      <ion-label class=\"menu_buttons_label\">Configurações</ion-label>\n    </ion-item>\n  \n    <ion-item lines=\"none\" routerLink=\"/mapas-salvos\" class=\"menu_buttons\">\n      <ion-icon name=\"save\" slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\n      <ion-label class=\"menu_buttons_label\">Mapas Salvos</ion-label>\n    </ion-item>\n\n    <ion-item lines=\"none\" routerLink=\"/suporte\" class=\"menu_buttons\">\n      <ion-icon name=\"help-circle\" slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\n      <ion-label class=\"menu_buttons_label\">Ajuda</ion-label>\n    </ion-item>\n\n\n    <!-- <ion-item lines=\"none\" routerLink=\"/database\" >\n      <ion-icon name=\"skull\" slot=\"start\" class=\"icon\"></ion-icon>\n      <ion-label class=\"text\">Firebase + Storage</ion-label>\n    </ion-item> -->\n  </div>\n\n</ion-menu>\n\n<!-- cabeçalho -->\n<ion-header [style.visibility]=\"content_visibility\" mode=\"ios\">\n  \n  <ion-toolbar class=\"header\" mode=\"ios\">\n\n    <ion-buttons slot=\"start\" mode=\"ios\">\n      <ion-menu-button class=\"header_menu_button\" mode=\"ios\"></ion-menu-button>\n    </ion-buttons>\n\n  </ion-toolbar>\n\n</ion-header>\n\n<!----------------------------------------------- content -------------------------------------------------->\n<ion-content id=\"my-content\" class=\"content\" [style.visibility]=\"content_visibility\" mode=\"ios\">\n\n    <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->\n    <ion-searchbar (ionChange)=\"pesquisar_lojas($event)\" (click)=\"list_is_open = true\" show-clear-button=\"always\"  \n  placeholder=\"Procurar loja\" class=\"content_searchbar\" mode=\"ios\"> \n</ion-searchbar>  \n\n<!-- ion slide para a imagem do mapa dar zoom -->\n<!-- so aparece quando a lista de lojas não esta aberta  -->\n<ion-slides *ngIf=\"!list_is_open\" [options]=\"sliderOpt\" class=\"img_map\" mode=\"ios\" zoom>\n  <ion-slide mode=\"ios\">\n      <img  src=\"{{image_path}}\" mode=\"ios\"> \n  </ion-slide>\n</ion-slides>\n\n    <div *ngIf=\"list_is_open\" >\n\n      <ion-item *ngFor=\"let listamapas of listamapas\" (click)=\"routeSelect(listamapas.rotaloja)\" lines=\"full\" \n      class=\"lista_loja_buttons\" mode=\"ios\">\n\n        <ion-thumbnail slot=\"start\" mode=\"ios\">\n          <img alt=\"Silhouette of mountains\" src=\"https://ionicframework.com/docs/img/demos/thumbnail.svg\" mode=\"ios\" />\n        </ion-thumbnail>\n        <ion-label mode=\"ios\">{{listamapas.nomeloja}}</ion-label>\n      </ion-item>\n\n    </div>\n\n\n\n</ion-content>\n\n<!----------------------------------------------- footer -------------------------------------------------->\n<ion-footer [style.visibility]=\"content_visibility\">\n  <ion-toolbar class=\"footer_toolbar\" mode=\"ios\">\n\n    <div class=\"footer_div\">\n\n      <!-- botao da lista de lojas -->\n      <ion-button (click)=\"checar_lista()\" slot=\"start\" fill=\"clear\" size=\"large\" class=\"footer_buttons\" mode=\"ios\">\n        <ion-icon name=\"map\" class=\"footer_buttons_icon\"></ion-icon>\n      </ion-button>\n\n      <!-- botão de ler qr code -->\n      <ion-button (click)=\"startScan()\" fill=\"clear\" size=\"large\" class=\"footer_button_scan\" mode=\"ios\"> \n        <ion-icon name=\"camera\" class=\"footer_button_scan_icon\"></ion-icon>\n      </ion-button>\n\n      <!-- botão de noticias -->\n      <ion-button slot=\"end\" fill=\"clear\" size=\"large\" id=\"news-modal\" class=\"footer_buttons\" mode=\"ios\">\n        <ion-icon name=\"newspaper\" class=\"footer_buttons_icon\"></ion-icon>\n      </ion-button>\n\n    </div>\n\n  </ion-toolbar>\n\n</ion-footer>\n\n<!-- modal para as noticias de promoções e etc -->\n<ion-modal class=\"modal-news\" #modal trigger=\"news-modal\" [initialBreakpoint]=\"0.65\" \n           [breakpoints]=\"[0, 0.25, 0.5, 0.75]\" mode=\"ios\">\n  <ng-template mode=\"ios\">\n\n    <ion-card class=\"modal-news-card\" (click)=\"routeSelect('americanas')\">\n      <img class=\"imgcard\" alt=\"Silhouette of mountains\" src=\"../../../assets/map-shopping/gow.png\" />\n\n      <ion-card-content>\n        EM AMERICANAS <br>\n        God Of War Ragnarok PS5<br>\n        <br>\n        <del>De R$250,00</del>\n      </ion-card-content>\n\n      <ion-card-header>\n        <ion-card-title class=\"content-card-title\">Por R$200</ion-card-title>\n      </ion-card-header>\n    </ion-card>\n  \n  </ng-template>\n</ion-modal>";
+module.exports = "\r\n<!-- menu do app  -->\r\n<ion-menu contentId=\"my-content\" class=\"Aba-menu\" mode=\"ios\">\r\n  <div class=\"menu\">\r\n\r\n    <ion-item lines=\"none\" routerLink=\"/configuracoes\" class=\"menu_buttons\">\r\n      <ion-icon name=\"settings\"  slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\r\n      <ion-label class=\"menu_buttons_label\">Configurações</ion-label>\r\n    </ion-item>\r\n  \r\n    <ion-item lines=\"none\" routerLink=\"/mapas-salvos\" class=\"menu_buttons\">\r\n      <ion-icon name=\"save\" slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\r\n      <ion-label class=\"menu_buttons_label\">Mapas Salvos</ion-label>\r\n    </ion-item>\r\n\r\n    <ion-item lines=\"none\" routerLink=\"/suporte\" class=\"menu_buttons\">\r\n      <ion-icon name=\"help-circle\" slot=\"start\" class=\"menu_buttons_icon\"></ion-icon>\r\n      <ion-label class=\"menu_buttons_label\">Ajuda</ion-label>\r\n    </ion-item>\r\n  </div>\r\n\r\n</ion-menu>\r\n\r\n<!-- cabeçalho -->\r\n<ion-header [style.visibility]=\"content_visibility\" mode=\"ios\">\r\n  \r\n  <ion-toolbar class=\"header\" mode=\"ios\">\r\n\r\n    <ion-buttons slot=\"start\" mode=\"ios\">\r\n      <ion-menu-button class=\"header_menu_button\" mode=\"ios\"></ion-menu-button>\r\n    </ion-buttons>\r\n\r\n  </ion-toolbar>\r\n\r\n</ion-header>\r\n\r\n<!----------------------------------------------- content -------------------------------------------------->\r\n<ion-content id=\"my-content\" class=\"content\" mode=\"ios\" [style.visibility]=\"content_visibility\">\r\n\r\n  <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->\r\n  <ion-searchbar (ionChange)=\"pesquisar_lojas($event)\" (click)=\"list_is_open = true\" show-clear-button=\"always\"  \r\n  placeholder=\"Procurar loja\" class=\"content_searchbar\" mode=\"ios\"> \r\n  </ion-searchbar>  \r\n\r\n  <!-- ion slide para a imagem do mapa dar zoom -->\r\n  <!-- so aparece quando a lista de lojas não esta aberta  -->\r\n  <ion-slides *ngIf=\"!list_is_open\" [options]=\"sliderOpt\" class=\"img_map\" mode=\"ios\" zoom>\r\n  <ion-slide mode=\"ios\">\r\n      <img  src=\"{{image_path}}\" mode=\"ios\"> \r\n  </ion-slide>\r\n  </ion-slides>\r\n\r\n  <div *ngIf=\"list_is_open\">\r\n\r\n    <ion-item *ngFor=\"let listamapas of listamapas\" (click)=\"routeSelect(listamapas.rotaloja, false)\" lines=\"full\" \r\n    class=\"lista_loja_buttons\" mode=\"ios\">\r\n\r\n      <ion-thumbnail slot=\"start\" mode=\"ios\">\r\n        <img alt=\"Silhouette of mountains\" src=\"https://ionicframework.com/docs/img/demos/thumbnail.svg\" mode=\"ios\" />\r\n      </ion-thumbnail>\r\n      <ion-label mode=\"ios\">{{listamapas.nomeloja}}</ion-label>\r\n    </ion-item>\r\n\r\n  </div>\r\n</ion-content>\r\n<!----------------------------------------------- footer -------------------------------------------------->\r\n<ion-footer>\r\n  <ion-toolbar *ngIf=\"!camera_scan\" class=\"footer_toolbar\" mode=\"ios\" [style.visibility]=\"content_visibility\">\r\n\r\n    <div class=\"footer_div\" *ngIf=\"!camera_scan\">\r\n\r\n      <!-- botao da lista de lojas -->\r\n      <ion-button (click)=\"checar_lista()\" slot=\"start\" fill=\"clear\" size=\"large\" class=\"footer_buttons\">\r\n        <ion-icon name=\"map\" class=\"footer_buttons_icon\"></ion-icon>\r\n      </ion-button>\r\n\r\n      <!-- botão de ler qr code -->\r\n      <ion-button (click)=\"startScan()\" fill=\"clear\" size=\"large\" class=\"footer_button_scan\"> \r\n        <ion-icon name=\"scan-circle\" class=\"footer_button_scan_icon\"></ion-icon>\r\n      </ion-button>\r\n\r\n      <!-- botão de noticias -->\r\n      <ion-button slot=\"end\" fill=\"clear\" size=\"large\" id=\"news-modal\" class=\"footer_buttons\" >\r\n        <ion-icon name=\"newspaper\" class=\"footer_buttons_icon\"></ion-icon>\r\n      </ion-button>\r\n\r\n    </div>\r\n\r\n  </ion-toolbar>\r\n\r\n  <ion-toolbar *ngIf=\"camera_scan\" class=\"footer_toolbar_camera\" mode=\"ios\" [style.visibility]=\"camera_visibility\">\r\n\r\n    <h3 class=\"camera_label\">aponte a câmera para o QR code</h3>\r\n\r\n    <div class=\"footer_div_camera\" [style.visibility]=\"camera_visibility\">\r\n      <ion-button [style.visibility]=\"camera_visibility\" class=\"footer_buttons\" slot=\"start\" fill=\"clear\" (click)=\"stopScan()\">\r\n        <ion-icon name=\"home\" class=\"footer_buttons_icon\"></ion-icon>\r\n      </ion-button>\r\n\r\n      <ion-thumbnail [style.visibility]=\"camera_visibility\" fill=\"clear\" class=\"footer_button_scan_icon_camera\">\r\n        <!-- <ion-icon name=\"close-circle\" class=\"footer_button_scan_icon_camera\"></ion-icon> -->\r\n        <img src=\"../../assets/icon/not_check.png\" alt=\"\" *ngIf=\"!check\">\r\n        <img src=\"../../assets/icon/check_!.gif\" alt=\"\" *ngIf=\"check\" id=\"img_check_true\">\r\n        <!-- *ngIf=\"check\"  -->\r\n      </ion-thumbnail>\r\n      \r\n      <ion-button class=\"button_camera_null\" [style.visibility]=\"camera_visibility\" slot=\"end\" fill=\"clear\">\r\n        <ion-icon name=\"thumbs-down\" class=\"footer_buttons_icon_null\"></ion-icon>\r\n      </ion-button>\r\n    </div>\r\n\r\n  </ion-toolbar>\r\n\r\n</ion-footer>\r\n\r\n<!-- modal para as noticias de promoções e etc -->\r\n<ion-modal class=\"modal-news\" #modal trigger=\"news-modal\" [initialBreakpoint]=\"0.65\" \r\n           [breakpoints]=\"[0, 0.25, 0.5, 0.75]\" mode=\"ios\">\r\n  <ng-template mode=\"ios\">\r\n\r\n    <ion-card class=\"modal-news-card\" (click)=\"routeSelect('americanas', true)\">\r\n      <img class=\"imgcard\" alt=\"Silhouette of mountains\" src=\"../../../assets/map-shopping/gow.png\" />\r\n\r\n      <ion-card-content>\r\n        EM AMERICANAS <br>\r\n        God Of War Ragnarok PS5<br>\r\n        <br>\r\n        <del>De R$250,00</del>\r\n      </ion-card-content>\r\n\r\n      <ion-card-header>\r\n        <ion-card-title class=\"content-card-title\">Por R$200</ion-card-title>\r\n      </ion-card-header>\r\n    </ion-card>\r\n  \r\n  </ng-template>\r\n</ion-modal>";
 
 /***/ }),
 

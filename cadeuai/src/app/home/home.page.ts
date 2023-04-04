@@ -4,9 +4,7 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
 import { DatabaseService } from '../services/database.service';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { ModalController, Platform } from '@ionic/angular';
-
-import { LocalNotifications } from '@capacitor/local-notifications';
+import { ModalController } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
@@ -97,14 +95,14 @@ export class HomePage implements OnDestroy {
   }
 
   async startScan() {
-    this.camera_scan = true
-    this.check = false
     try {
       // verifica se a camera esta com permição
       const permission = await this.checkPermission();
       if(!permission) {
         return;
       }
+      this.camera_scan = true
+      this.check = false
 
       // remove o fundo dos elementos html
       await BarcodeScanner.hideBackground();
@@ -114,6 +112,8 @@ export class HomePage implements OnDestroy {
 
       // le o qr code e guarda o valor 
       const result = await BarcodeScanner.startScan();
+
+      this.check = true
 
       console.log(result);
 
@@ -126,10 +126,9 @@ export class HomePage implements OnDestroy {
       // apos a ler o qr code ele nevega o usuario para a pagina
       if(result?.hasContent) {
         this.check = true
-        setTimeout(() => {
-          this.router.navigate([result.content])
-          console.log(result.content);
-        }, 1700);
+        this.router.navigate([result.content])
+        console.log(result.content);
+      
       }
     } catch(e) {
       // mostra o erro

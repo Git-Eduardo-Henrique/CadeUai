@@ -8,8 +8,12 @@ import { BarcodeScanner } from '@capacitor-community/barcode-scanner';
   styleUrls: ['./tela-inicio.page.scss'],
 })
 export class TelaInicioPage implements OnDestroy {
-  scannedResult: any;
-  content_visibility = '';
+
+  content_visibility = ''
+  camera_visibility = 'hidden'
+
+  public camera_scan = false
+  public check = false
 
   constructor(
     private router: Router
@@ -31,23 +35,42 @@ export class TelaInicioPage implements OnDestroy {
 
   async startScan() {
     try {
+      // verifica se a camera esta com permição
       const permission = await this.checkPermission();
       if(!permission) {
         return;
       }
+      this.camera_scan = true
+      this.check = false
+
+      // remove o fundo dos elementos html
       await BarcodeScanner.hideBackground();
-      document.querySelector('body').classList.add('scanner-active');
       this.content_visibility = 'hidden';
+      this.camera_visibility = ''
+      document.querySelector('body').classList.add('scanner-active');
+
+      // le o qr code e guarda o valor 
       const result = await BarcodeScanner.startScan();
+
+      this.check = true
+
       console.log(result);
+
+      // mostra o fundo dos elementos html
       BarcodeScanner.showBackground();
       document.querySelector('body').classList.remove('scanner-active');
       this.content_visibility = '';
+      this.camera_visibility = 'hidden'
+
+      // apos a ler o qr code ele nevega o usuario para a pagina
       if(result?.hasContent) {
+        this.check = true
         this.router.navigate([result.content])
         console.log(result.content);
+      
       }
     } catch(e) {
+      // mostra o erro
       console.log(e);
       this.stopScan();
     }
@@ -57,11 +80,14 @@ export class TelaInicioPage implements OnDestroy {
     BarcodeScanner.showBackground();
     BarcodeScanner.stopScan();
     document.querySelector('body').classList.remove('scanner-active');
-    this.content_visibility = '';
+    this.content_visibility = ''
+    this.camera_visibility = 'hidden'
+
+    this.camera_scan = false
+    this.check = false
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy(){
       this.stopScan();
   }
-
 }

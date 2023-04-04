@@ -17,12 +17,6 @@
       <ion-icon name="help-circle" slot="start" class="menu_buttons_icon"></ion-icon>
       <ion-label class="menu_buttons_label">Ajuda</ion-label>
     </ion-item>
-
-
-    <!-- <ion-item lines="none" routerLink="/database" >
-      <ion-icon name="skull" slot="start" class="icon"></ion-icon>
-      <ion-label class="text">Firebase + Storage</ion-label>
-    </ion-item> -->
   </div>
 
 </ion-menu>
@@ -41,41 +35,36 @@
 </ion-header>
 
 <!----------------------------------------------- content -------------------------------------------------->
-<ion-content id="my-content" class="content" mode="ios">
+<ion-content id="my-content" class="content" mode="ios" [style.visibility]="content_visibility">
 
-    <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
+  <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
+  <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
+  placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
+  </ion-searchbar>  
 
-    <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
-                    placeholder="Procurar loja" class="content_searchbar" mode="ios" [style.visibility]="content_visibility"> 
-    </ion-searchbar>
+  <!-- ion slide para a imagem do mapa dar zoom -->
+  <!-- so aparece quando a lista de lojas não esta aberta  -->
+  <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
+  <ion-slide mode="ios">
+      <img  src="{{image_path}}" mode="ios"> 
+  </ion-slide>
+  </ion-slides>
 
-    <!-- ion slide para a imagem do mapa dar zoom -->
-    <!-- so aparece quando a lista de lojas não esta aberta  -->
-    <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom [style.visibility]="content_visibility">
-      <ion-slide mode="ios">
-          <img  src="{{image_path}}" mode="ios"> 
-      </ion-slide>
-    </ion-slides>
+  <div *ngIf="list_is_open">
 
-    <div *ngIf="list_is_open"  [style.visibility]="content_visibility">
+    <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
+    class="lista_loja_buttons" mode="ios">
 
-      <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
-      class="lista_loja_buttons" mode="ios">
+      <ion-thumbnail slot="start" mode="ios">
+        <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" mode="ios" />
+      </ion-thumbnail>
+      <ion-label mode="ios">{{listamapas.nomeloja}}</ion-label>
+    </ion-item>
 
-        <ion-thumbnail slot="start" mode="ios">
-          <img alt="Silhouette of mountains" src="https://ionicframework.com/docs/img/demos/thumbnail.svg" mode="ios" />
-        </ion-thumbnail>
-        <ion-label mode="ios">{{listamapas.nomeloja}}</ion-label>
-      </ion-item>
-
-    </div>
-
-    <img src="../../assets/icon/scan.png" alt="">
-
+  </div>
 </ion-content>
-
 <!----------------------------------------------- footer -------------------------------------------------->
-<ion-footer >
+<ion-footer>
   <ion-toolbar *ngIf="!camera_scan" class="footer_toolbar" mode="ios" [style.visibility]="content_visibility">
 
     <div class="footer_div" *ngIf="!camera_scan">
@@ -100,7 +89,8 @@
   </ion-toolbar>
 
   <ion-toolbar *ngIf="camera_scan" class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
-    <h3 class="camera_label">aponte a câmera ao qr code</h3>
+
+    <h3 class="camera_label">aponte a câmera para o QR code</h3>
 
     <div class="footer_div_camera" [style.visibility]="camera_visibility">
       <ion-button [style.visibility]="camera_visibility" class="footer_buttons" slot="start" fill="clear" (click)="stopScan()">

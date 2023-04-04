@@ -28,12 +28,12 @@
 // }
 
 .title{
-
+    display: flex;
+    justify-content: center;
     font-family: sans-serif;
     font-weight: 600;
     font-size: 24px;
     line-height: 31px;
-    margin-left: 45px;
 
     cursor: default;
     color: white;
@@ -88,5 +88,6 @@
     padding-left: 0.5rem;
     --color: black;
 }
-
-
+.icons{
+    color: #1E3140;
+}

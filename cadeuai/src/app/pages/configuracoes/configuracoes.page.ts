@@ -1,8 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 
-import { LocalNotifications, NotificationChannel } from '@capacitor/local-notifications';
-
-
 @Component({
   selector: 'app-configuracoes',
   templateUrl: './configuracoes.page.html',

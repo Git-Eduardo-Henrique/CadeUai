@@ -1,18 +1,11 @@
 
 <ion-content [style.visibility]="content_visibility">
   <body>
-  <!-- <div>
-    <ion-button routerLink="/select-entry" (click)="download()">Mapas Salvos</ion-button>  
-    <ion-button id="FileLocal" (click)="takePicture()">Camera</ion-button>
-  </div> -->
   <div id="icone" style="text-align: center;">
-
-    <img class="gps" src="assets/map-shopping/telainiciall/iconeMap.png" alt="icone Map"
-    >
-
+    <img class="gps" src="assets/map-shopping/telainiciall/iconeMap.png" alt="icone Map">
   </div>
 
-    <h3 class="titulo" style=" margin-top: 100%;">Bem-Vindo</h3>
+  <h3 class="titulo" style=" margin-top: 100%;">Bem-Vindo</h3>
 
   <div class="botao">
     <div class="Rec91" (click)="startScan()">
@@ -34,3 +27,29 @@
   </body>
  
 </ion-content>
+
+<ion-footer *ngIf="camera_scan">
+  <ion-toolbar class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
+
+    <h3 class="camera_label">aponte a câmera para o QR code</h3>
+
+    <div class="footer_div_camera" [style.visibility]="camera_visibility">
+      <ion-button [style.visibility]="camera_visibility" class="footer_buttons" slot="start" fill="clear" (click)="stopScan()">
+        <ion-icon name="home" class="footer_buttons_icon"></ion-icon>
+      </ion-button>
+
+      <ion-thumbnail [style.visibility]="camera_visibility" fill="clear" class="footer_button_scan_icon_camera">
+        <!-- <ion-icon name="close-circle" class="footer_button_scan_icon_camera"></ion-icon> -->
+        <img src="../../assets/icon/not_check.png" alt="" *ngIf="!check">
+        <img src="../../assets/icon/check_!.gif" alt="" *ngIf="check" id="img_check_true">
+        <!-- *ngIf="check"  -->
+      </ion-thumbnail>
+      
+      <ion-button class="button_camera_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
+        <ion-icon name="thumbs-down" class="footer_buttons_icon_null"></ion-icon>
+      </ion-button>
+    </div>
+
+  </ion-toolbar>
+
+</ion-footer>
