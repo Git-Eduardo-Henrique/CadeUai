@@ -90,7 +90,8 @@ __webpack_require__.r(__webpack_exports__);
 
 let AppComponent = class AppComponent {
   constructor(platform) {
-    this.platform = platform;
+    this.platform = platform; // envia uma notificação
+
     this.initializeApp();
   }
 

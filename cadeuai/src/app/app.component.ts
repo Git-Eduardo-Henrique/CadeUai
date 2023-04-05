@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Platform } from '@ionic/angular';
+
 import { LocalNotifications } from '@capacitor/local-notifications';
 
 @Component({
@@ -9,7 +10,10 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 })
 export class AppComponent {
 
-  constructor(private platform: Platform) {
+  constructor(
+    private platform: Platform) {
+    
+    // envia uma notificação
     this.initializeApp();
   }
 
@@ -32,6 +36,5 @@ export class AppComponent {
       });
     });
   }
-
 }
 
