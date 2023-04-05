@@ -42,14 +42,14 @@ export class HomePage implements OnDestroy {
 
   ngOnInit() {
     var id: any = String(this.route.snapshot.paramMap.get('id'))
-    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.png`
+    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.gif`
   }
 
   routeSelect(loja: string, modal: boolean){
     // coleta o id da pagina e monstra a imagem da rota até o setor
 
     var id: any = String(this.route.snapshot.paramMap.get('id'))
-    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.png`
+    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-${loja}.gif`
 
     this.list_is_open = false
 
