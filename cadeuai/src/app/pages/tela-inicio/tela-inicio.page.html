@@ -1,54 +1,47 @@
+<ion-content [style.visibility]="content_visibility" class="content">
+    
+    <!-- imagem de ponteiro -->
+    <img class="content-img-gps" src="assets/map-shopping/telainiciall/iconeMap.png" alt="icone Map">
 
-<ion-content [style.visibility]="content_visibility">
-  <body>
-  <div id="icone" style="text-align: center;">
-    <img class="gps" src="assets/map-shopping/telainiciall/iconeMap.png" alt="icone Map">
+    <h3 class="content-titulo">Bem-Vindo</h3>
+
+    <div class="content-div-b">
+      <div class="content-div-b-buttons" (click)="startScan()">
+        <h1>Ler QR Code</h1>
+      </div>
+
+      <div class="content-div-b-buttons" routerLink="/mapas-salvos" mode="ios">
+        <h1>Ir ao Mapa</h1> 
+      </div>
+    </div>
+    
+    <!-- =========== DESIGN NUVENS ================= -->
+  <div class="content-div-n">
+    <div id="content-div-nuvem1"></div>
+    <div id="content-div-nuvem2"></div>
   </div>
 
-  <h3 class="titulo" style=" margin-top: 100%;">Bem-Vindo</h3>
-
-  <div class="botao">
-    <div class="Rec91" (click)="startScan()">
-       <h1>Ler QR Code</h1>
-    </div>
-
-    <div class="Rec94" routerLink="/mapas-salvos" mode="ios">
-      <h1>Ir ao Mapa</h1> 
-    </div>
-  </div>
-  
-  <!-- =========== DESIGN NUVENS ================= -->
- <div class="center">
-   <div id="cloud"></div>
-   <div id="cloud2"></div>
-   <div id="cloud3"></div>
- </div>
-
-  </body>
- 
 </ion-content>
 
 <img class="img_scan" src="../../assets/icon/scan.png"  [style.visibility]="camera_visibility">
 
 <ion-footer *ngIf="camera_scan">
   
-  <ion-toolbar *ngIf="camera_scan" class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
+  <ion-toolbar *ngIf="camera_scan" class="toolbar" mode="ios" [style.visibility]="camera_visibility">
 
-    <h3 class="camera_label">aponte a câmera para o QR code</h3>
+    <h3 class="toolbar_title">aponte a câmera para o QR code</h3>
 
-    <div class="footer_div_camera" [style.visibility]="camera_visibility">
-      <ion-button [style.visibility]="camera_visibility" class="footer_buttons" slot="start" fill="clear" (click)="stopScan()">
-        <ion-icon name="home" class="footer_buttons_icon"></ion-icon>
+    <div class="toolbar_div" [style.visibility]="camera_visibility">
+      <ion-button [style.visibility]="camera_visibility" class="toolbar_div_button" slot="start" fill="clear" (click)="stopScan()">
+        <ion-icon name="home" class="toolbar_div_button_icon"></ion-icon>
       </ion-button>
 
-      <ion-thumbnail [style.visibility]="camera_visibility" fill="clear" class="footer_button_scan_icon_camera">
-        <!-- <ion-icon name="close-circle" class="footer_button_scan_icon_camera"></ion-icon> -->
-        <img src="../../assets/icon/loading.gif" class="img_footer_scan">
-        <!-- *ngIf="check"  -->
+      <ion-thumbnail [style.visibility]="camera_visibility" class="toolbar_div_thumb">
+        <img src="../../assets/icon/loading.gif" class="toolbar_div_thumb_img">
       </ion-thumbnail>
       
-      <ion-button class="button_camera_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
-        <ion-icon name="thumbs-down" class="footer_buttons_icon_null"></ion-icon>
+      <ion-button class="toolbar_div_button_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
+        <ion-icon name="thumbs-down"></ion-icon>
       </ion-button>
     </div>
 
