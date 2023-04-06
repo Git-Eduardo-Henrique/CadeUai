@@ -53,6 +53,7 @@ export class HomePage implements OnDestroy {
 
     this.list_is_open = false
 
+    // se for de um anuncio
     if (modal){
       this.modalController.dismiss()
     }

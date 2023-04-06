@@ -1,22 +1,23 @@
-
 <!-- menu do app  -->
-<ion-menu contentId="my-content" class="Aba-menu" mode="ios">
-  <div class="menu">
+<ion-menu contentId="my-content" mode="ios">
+  <!-- div para os botoes do ion-menu -->
+  <div class="menu-div">
 
-    <ion-item lines="none" routerLink="/configuracoes" class="menu_buttons">
-      <ion-icon name="settings"  slot="start" class="menu_buttons_icon"></ion-icon>
-      <ion-label class="menu_buttons_label">Configurações</ion-label>
+    <ion-item lines="none" routerLink="/configuracoes" class="menu-div-item">
+      <ion-icon name="settings" slot="start" class="menu-div-item-icon"></ion-icon>
+      <ion-label class="menu-div-item-label">Configurações</ion-label>
     </ion-item>
   
-    <ion-item lines="none" routerLink="/mapas-salvos" class="menu_buttons">
-      <ion-icon name="save" slot="start" class="menu_buttons_icon"></ion-icon>
-      <ion-label class="menu_buttons_label">Mapas Salvos</ion-label>
+    <ion-item lines="none" routerLink="/mapas-salvos" class="menu-div-item">
+      <ion-icon name="save" slot="start" class="menu-div-item-icon"></ion-icon>
+      <ion-label class="menu-div-item-label">Mapas Salvos</ion-label>
     </ion-item>
 
-    <ion-item lines="none" routerLink="/suporte" class="menu_buttons">
-      <ion-icon name="help-circle" slot="start" class="menu_buttons_icon"></ion-icon>
-      <ion-label class="menu_buttons_label">Ajuda</ion-label>
+    <ion-item lines="none" routerLink="/suporte" class="menu-div-item">
+      <ion-icon name="help-circle" slot="start" class="menu-div-item-icon"></ion-icon>
+      <ion-label class="menu-div-item-label">Ajuda</ion-label>
     </ion-item>
+
   </div>
 
 </ion-menu>
@@ -24,10 +25,10 @@
 <!-- cabeçalho -->
 <ion-header [style.visibility]="content_visibility" mode="ios">
   
-  <ion-toolbar class="header" mode="ios">
+  <ion-toolbar class="toolbar">
 
-    <ion-buttons slot="start" mode="ios">
-      <ion-menu-button class="header_menu_button" mode="ios"></ion-menu-button>
+    <ion-buttons slot="start">
+      <ion-menu-button class="toolbar-menu-button"></ion-menu-button>
     </ion-buttons>
 
   </ion-toolbar>
@@ -39,75 +40,74 @@
 
   <!-- (click) faz a lista de lojas aparecer quando clicar na barra de pesquisa -->
   <ion-searchbar (ionChange)="pesquisar_lojas($event)" (click)="list_is_open = true" show-clear-button="always"  
-  placeholder="Procurar loja" class="content_searchbar" mode="ios"> 
+    placeholder="Procurar loja" class="content_searchbar"> 
   </ion-searchbar>  
 
   <!-- ion slide para a imagem do mapa dar zoom -->
   <!-- so aparece quando a lista de lojas não esta aberta  -->
-  <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="img_map" mode="ios" zoom>
-  <ion-slide mode="ios">
-      <img  src="{{image_path}}" mode="ios"> 
-  </ion-slide>
+  <ion-slides *ngIf="!list_is_open" [options]="sliderOpt" class="content-map" zoom >
+    <ion-slide>
+      <img src="{{image_path}}" class="content-map-img"> 
+    </ion-slide>
   </ion-slides>
 
+  <!-- menu de lojas -->
   <div *ngIf="list_is_open">
 
     <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
-    class="lista_loja_buttons" mode="ios">
-
-      <ion-thumbnail slot="start" mode="ios">
-        <img src="../../assets/icon/default.png"/>
+              class="content-lojas">
+      <ion-thumbnail slot="start">
+        <img src="../../assets/app-essentials/default.png"/>
       </ion-thumbnail>
-      <ion-label mode="ios">{{listamapas.nomeloja}}</ion-label>
+      <ion-label>{{listamapas.nomeloja}}</ion-label>
+
     </ion-item>
 
   </div>
 </ion-content>
 
-<img class="img_scan" src="../../assets/icon/scan.png"  [style.visibility]="camera_visibility">
+<img class="img_scan" src="../../assets/app-essentials/scan.png"  [style.visibility]="camera_visibility">
 
 <!----------------------------------------------- footer -------------------------------------------------->
 <ion-footer>
-  <ion-toolbar *ngIf="!camera_scan" class="footer_toolbar" mode="ios" [style.visibility]="content_visibility">
+  <ion-toolbar *ngIf="!camera_scan" mode="ios" class="toolbar" [style.visibility]="content_visibility">
 
-    <div class="footer_div" *ngIf="!camera_scan">
+    <div class="toolbar-div" *ngIf="!camera_scan">
 
       <!-- botao da lista de lojas -->
-      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large" class="footer_buttons">
-        <ion-icon name="map" class="footer_buttons_icon"></ion-icon>
+      <ion-button (click)="checar_lista()" slot="start" fill="clear" size="large" class="toolbar-div-button">
+        <ion-icon name="map" class="toolbar-div-button-icon"></ion-icon>
       </ion-button>
 
       <!-- botão de ler qr code -->
-      <ion-button (click)="startScan()" fill="clear" size="large" class="footer_button_scan"> 
-        <ion-icon name="scan-circle" class="footer_button_scan_icon"></ion-icon>
+      <ion-button (click)="startScan()" fill="clear" size="large" class="toolbar-div-button-scan"> 
+        <ion-icon name="scan-circle" class="toolbar-div-button-scan-icon"></ion-icon>
       </ion-button>
 
       <!-- botão de noticias -->
-      <ion-button slot="end" fill="clear" size="large" id="news-modal" class="footer_buttons" >
-        <ion-icon name="newspaper" class="footer_buttons_icon"></ion-icon>
+      <ion-button slot="end" fill="clear" size="large" id="news-modal" class="toolbar-div-button">
+        <ion-icon name="newspaper" class="toolbar-div-button-icon"></ion-icon>
       </ion-button>
 
     </div>
 
   </ion-toolbar>
 
-  <ion-toolbar *ngIf="camera_scan" class="footer_toolbar_camera" mode="ios" [style.visibility]="camera_visibility">
+  <ion-toolbar *ngIf="camera_scan" class="toolbar-cam" mode="ios" [style.visibility]="camera_visibility">
 
-    <h3 class="camera_label">aponte a câmera para o QR code</h3>
+    <h3 class="toolbar-cam-label">aponte a câmera para o QR code</h3>
 
-    <div class="footer_div_camera" [style.visibility]="camera_visibility">
-      <ion-button [style.visibility]="camera_visibility" class="footer_buttons" slot="start" fill="clear" (click)="stopScan()">
-        <ion-icon name="home" class="footer_buttons_icon"></ion-icon>
+    <div class="toolbar-cam-div" [style.visibility]="camera_visibility">
+      <ion-button [style.visibility]="camera_visibility" class="toolbar-div-button" slot="start" fill="clear" (click)="stopScan()">
+        <ion-icon name="home" class="toolbar-div-button-icon"></ion-icon>
       </ion-button>
 
-      <ion-thumbnail [style.visibility]="camera_visibility" fill="clear" class="footer_button_scan_icon_camera">
-        <!-- <ion-icon name="close-circle" class="footer_button_scan_icon_camera"></ion-icon> -->
-        <img src="../../assets/icon/loading.gif" class="img_footer_scan">
-        <!-- *ngIf="check"  -->
+      <ion-thumbnail class="toolbar-cam-div-thumb" [style.visibility]="camera_visibility" fill="clear">
+        <img src="../../assets/app-essentials/loading.gif" class="toolbar-cam-div-thumb-img">
       </ion-thumbnail>
       
-      <ion-button class="button_camera_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
-        <ion-icon name="thumbs-down" class="footer_buttons_icon_null"></ion-icon>
+      <ion-button class="toolbar-cam-div-null" [style.visibility]="camera_visibility" slot="end" fill="clear">
+        <ion-icon name="thumbs-down"></ion-icon>
       </ion-button>
     </div>
 
@@ -121,7 +121,7 @@
   <ng-template mode="ios">
 
     <ion-card class="modal-news-card" (click)="routeSelect('americanas', true)">
-      <img class="imgcard" alt="Silhouette of mountains" src="../../../assets/map-shopping/gow.png" />
+      <img class="imgcard" alt="Silhouette of mountains" src="../../assets/map-shopping/promotions/gow.png" />
 
       <ion-card-content>
         EM AMERICANAS <br>

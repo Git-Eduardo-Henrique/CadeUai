@@ -1,7 +1,7 @@
 <ion-content [style.visibility]="content_visibility" class="content">
     
     <!-- imagem de ponteiro -->
-    <img class="content-img-gps" src="assets/map-shopping/telainiciall/iconeMap.png" alt="icone Map">
+    <img class="content-img-gps" src="../../../assets/app-essentials/iconeMap.png" alt="icone Map">
 
     <h3 class="content-titulo">Bem-Vindo</h3>
 
@@ -23,11 +23,11 @@
 
 </ion-content>
 
-<img class="img_scan" src="../../assets/icon/scan.png"  [style.visibility]="camera_visibility">
+<img class="img_scan" src="../../../assets/app-essentials/scan.png"  [style.visibility]="camera_visibility">
 
 <ion-footer *ngIf="camera_scan">
   
-  <ion-toolbar *ngIf="camera_scan" class="toolbar" mode="ios" [style.visibility]="camera_visibility">
+  <ion-toolbar class="toolbar" mode="ios" [style.visibility]="camera_visibility">
 
     <h3 class="toolbar_title">Aponte a câmera para o QR code</h3>
 
@@ -37,7 +37,7 @@
       </ion-button>
 
       <ion-thumbnail [style.visibility]="camera_visibility" class="toolbar_div_thumb">
-        <img src="../../assets/icon/loading.gif" class="toolbar_div_thumb_img">
+        <img src="../../../assets/app-essentials/loading.gif" class="toolbar_div_thumb_img">
       </ion-thumbnail>
       
       <ion-button class="toolbar_div_button_null" [style.visibility]="camera_visibility" slot="end" fill="clear">
