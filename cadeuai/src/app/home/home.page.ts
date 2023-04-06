@@ -17,7 +17,6 @@ export class HomePage implements OnDestroy {
   camera_visibility = 'hidden'
 
   public camera_scan = false
-  public check = false
 
   public list_is_open = false
 
@@ -28,7 +27,7 @@ export class HomePage implements OnDestroy {
   // opções para dar zoom a imagem no slide
   sliderOpt = {
     zoom: {
-      maxRatio: 3.5,
+      maxRatio: 2.5,
     }
   } 
   
@@ -103,7 +102,6 @@ export class HomePage implements OnDestroy {
         return;
       }
       this.camera_scan = true
-      this.check = false
 
       // remove o fundo dos elementos html
       await BarcodeScanner.hideBackground();
@@ -113,8 +111,6 @@ export class HomePage implements OnDestroy {
 
       // le o qr code e guarda o valor 
       const result = await BarcodeScanner.startScan();
-
-      this.check = true
 
       console.log(result);
 
@@ -126,9 +122,9 @@ export class HomePage implements OnDestroy {
 
       // apos a ler o qr code ele nevega o usuario para a pagina
       if(result?.hasContent) {
-        this.check = true
         this.router.navigate([result.content])
         console.log(result.content);
+        this.stopScan()
       
       }
     } catch(e) {
@@ -146,7 +142,6 @@ export class HomePage implements OnDestroy {
     this.camera_visibility = 'hidden'
 
     this.camera_scan = false
-    this.check = false
   }
 
   ngOnDestroy(){

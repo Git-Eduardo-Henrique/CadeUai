@@ -28,7 +28,9 @@ export class DatabaseService {
     {nomeloja: "Kobe",rotaloja: "kobe"},
     {nomeloja: "Lamello",rotaloja: "lamello"},
     {nomeloja: "Le Postiche",rotaloja: "le_postiche"},
+
     {nomeloja: "Livruz",rotaloja: "livruz"},
+    
     {nomeloja: "Magia dos Pes",rotaloja: "magia_dos_pes"},
     {nomeloja: "Magic Bowling",rotaloja: "magic_bowling"},
     {nomeloja: "Maria Bonita",rotaloja: "maria_bonita"},
@@ -50,7 +52,7 @@ export class DatabaseService {
     {nomeloja: "Rui Despachante",rotaloja: "rui_despachante"},
     {nomeloja: "Sao Paulo",rotaloja: "sao_paulo"},
     {nomeloja: "Subway",rotaloja: "subway"},
-    {nomeloja: "Supermercado BH",rotaloja: "bh"},
+    {nomeloja: "Supermercado BH",rotaloja: "supermercado_bh"},
     {nomeloja: "The Point",rotaloja: "the_point"},
     {nomeloja: "Track & Field",rotaloja: "track_field"},
     {nomeloja: "Travesseiro de Coluna",rotaloja: "travesseiro_de_coluna"},
