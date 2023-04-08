@@ -6,6 +6,7 @@ import { Injectable } from '@angular/core';
 export class DatabaseService {
 
   public arraymapas = [
+    {nomeloja: "entrada atual", rotaloja: "entrada"},
     {nomeloja: "1 a 99", rotaloja: "1,99"},
     {nomeloja: "Agencia de Modelos", rotaloja: "agencia_de_modelos"},
     {nomeloja: "Agua de Cheiro", rotaloja: "agua_de_cheiro"},
@@ -28,9 +29,7 @@ export class DatabaseService {
     {nomeloja: "Kobe",rotaloja: "kobe"},
     {nomeloja: "Lamello",rotaloja: "lamello"},
     {nomeloja: "Le Postiche",rotaloja: "le_postiche"},
-
     {nomeloja: "Livruz",rotaloja: "livruz"},
-    
     {nomeloja: "Magia dos Pes",rotaloja: "magia_dos_pes"},
     {nomeloja: "Magic Bowling",rotaloja: "magic_bowling"},
     {nomeloja: "Maria Bonita",rotaloja: "maria_bonita"},
@@ -63,6 +62,4 @@ export class DatabaseService {
 
   constructor() { }
 
-  
-  
 }

@@ -41,7 +41,7 @@ export class HomePage implements OnDestroy {
 
   ngOnInit() {
     var id: any = String(this.route.snapshot.paramMap.get('id'))
-    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-inicio-${id}.gif`
+    this.image_path = `assets/map-shopping/entry-${id}/entry${id}-entrada.gif`
   }
 
   routeSelect(loja: string, modal: boolean){
