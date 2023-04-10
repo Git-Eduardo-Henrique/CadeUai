@@ -20,6 +20,7 @@ export class MapasSalvosPage {
   }
 
   ionViewDidEnter(){
+    // quando clicar em mapas salvos no menu ele volta para o card inicial
     this.open = false
   }
 }

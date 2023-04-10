@@ -57,7 +57,7 @@
     <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
               class="content-lojas">
       <ion-thumbnail slot="start">
-        <img src="../../assets/app-essentials/default.png"/>
+        <img src="{{listamapas.img}}"/>
       </ion-thumbnail>
       <ion-label>{{listamapas.nomeloja}}</ion-label>
 
