@@ -18,7 +18,7 @@ export class HomePage implements OnDestroy {
 
   public camera_scan = false
 
-  public list_is_open = false
+  public list_is_open = true
 
   public listamapas = this.database.arraymapas
 

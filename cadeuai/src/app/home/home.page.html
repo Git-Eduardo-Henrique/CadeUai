@@ -53,15 +53,22 @@
 
   <!-- menu de lojas -->
   <div *ngIf="list_is_open">
+    <div class="content-lojas-test" *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)">
+      <div class="content-lojas-test-div">
+        <img src="{{listamapas.img}}">
+      </div>
+      
+      <h1>{{listamapas.nomeloja}}</h1>
+    </div>
 
-    <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
+    <!-- <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
               class="content-lojas">
       <ion-thumbnail slot="start">
         <img src="{{listamapas.img}}"/>
       </ion-thumbnail>
       <ion-label>{{listamapas.nomeloja}}</ion-label>
 
-    </ion-item>
+    </ion-item> -->
 
   </div>
 </ion-content>
