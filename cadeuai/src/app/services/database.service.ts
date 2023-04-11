@@ -10,7 +10,7 @@ export class DatabaseService {
     {nomeloja: "1a99", rotaloja: "1,99", img: "../../assets/map-shopping/lojas-miniaturas/1a99.jpeg"},
     {nomeloja: "Agencia de Modelos", rotaloja: "agencia_de_modelos", img: "../../assets/map-shopping/lojas-miniaturas/agencia-de-modelos.jpeg"},
     {nomeloja: "Agua de Cheiro", rotaloja: "agua_de_cheiro", img: "../../assets/map-shopping/lojas-miniaturas/agua-de-cheiro.jpg"},
-    {nomeloja: "Banheiro", rotaloja: "banheiro_proximo", img: "../../assets/map-shopping/lojas-miniaturas/banheiro.jpg"},
+    {nomeloja: "Banheiro mais proximo", rotaloja: "banheiro_proximo", img: "../../assets/map-shopping/lojas-miniaturas/banheiro.jpg"},
     {nomeloja: "Burger King",rotaloja: "burger_king", img: "../../assets/map-shopping/lojas-miniaturas/burger-king.jpg"},
     {nomeloja: "Casarao",rotaloja: "casarao", img: "../../assets/map-shopping/lojas-miniaturas/casarao.jpeg"},
     {nomeloja: "Centauro",rotaloja: "centauro", img: "../../assets/map-shopping/lojas-miniaturas/centauro.jpeg"},
