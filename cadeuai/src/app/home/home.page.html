@@ -61,15 +61,6 @@
       <h1>{{listamapas.nomeloja}}</h1>
     </div>
 
-    <!-- <ion-item *ngFor="let listamapas of listamapas" (click)="routeSelect(listamapas.rotaloja, false)" lines="full" 
-              class="content-lojas">
-      <ion-thumbnail slot="start">
-        <img src="{{listamapas.img}}"/>
-      </ion-thumbnail>
-      <ion-label>{{listamapas.nomeloja}}</ion-label>
-
-    </ion-item> -->
-
   </div>
 </ion-content>
 
@@ -137,8 +128,12 @@
         <del>De R$250,00</del>
       </ion-card-content>
 
-      <ion-card-header>
-        <ion-card-title class="content-card-title">Por R$200</ion-card-title>
+      <ion-card-header class="modal-news-card-header">
+        <h2 class="content-card-title">Por R$200</h2>
+        <ion-button>
+          <ion-icon name="compass-outline"></ion-icon>
+          localizar
+        </ion-button>
       </ion-card-header>
     </ion-card>
   

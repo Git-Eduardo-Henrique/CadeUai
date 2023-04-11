@@ -138,8 +138,21 @@
   font-size: 26px;
   line-height: 31px;
 }
+.modal-news-card-header{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  gap: 1rem;
+}
+.modal-news-card-header ion-button{
+  --background: #c91d2b;
+}
+
 .content-card-title{
-  --color: #c91d2b;
+  color: #c91d2b;
+  font-family: Sans-serif;
+  font-weight: 100;
+  font-size: 1.5rem;
 }
 
 @keyframes img_scan{
