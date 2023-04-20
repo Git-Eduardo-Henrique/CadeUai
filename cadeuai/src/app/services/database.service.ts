@@ -18,7 +18,7 @@ export class DatabaseService {
     {nomeloja: "Cineart",rotaloja: "cineart", img: "../../assets/map-shopping/lojas-miniaturas/cineart.jpg"},
     {nomeloja: "Click sss",rotaloja: "click_sss", img: "../../assets/map-shopping/lojas-miniaturas/click-sss.jpeg"},
     {nomeloja: "CVC",rotaloja: "cvc", img: "../../assets/map-shopping/lojas-miniaturas/cvc.jpeg"},
-    {nomeloja: "Day Cambio",rotaloja: "day_cambio", img: "../../assets/map-shopping/lojas-miniaturas/daycambio.png"},
+    {nomeloja: "Day Cambio",rotaloja: "day_cambio", img: "../../assets/map-shopping/lojas-miniaturas/daycambio.jpg"},
     {nomeloja: "DetranMG",rotaloja: "detranmg", img: "../../assets/map-shopping/lojas-miniaturas/detranmg.jpeg"},
     {nomeloja: "Fair Play",rotaloja: "fair_play", img: "../../assets/map-shopping/lojas-miniaturas/fair-play.jpeg"},
     {nomeloja: "Foco",rotaloja: "foco", img: "../../assets/map-shopping/lojas-miniaturas/foco.jpeg"},
